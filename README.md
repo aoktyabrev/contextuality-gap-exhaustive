@@ -6,7 +6,9 @@ Every connected graph on up to **eleven** vertices has been enumerated — 1 006
 them at the last size — the contextuality gap Δ(G) = ϑ(G) − α(G) computed for each, and
 the maximum for every size determined. For each maximizer the value of the Lovász theta
 number is **proved**, not fitted: by an exact primal–dual certificate where a closed form
-exists, and by a certified rational enclosure where none does.
+exists, and by a certified rational enclosure where none does. **The two halves carry
+different weight and are kept apart throughout: the value of a named graph is proved, its
+maximality over a billion graphs is not.**
 
 ### The result worth stating first
 
@@ -33,8 +35,8 @@ all up to ten vertices, where the generic expectation is degrees in the hundreds
 narrower than the picture it suggests, and the narrow version is the one that counts.**
 Algebraic degrees were computed for 1286 graphs at n = 5…11: the top 100 by Δ at each size,
 a random sample of the same size among graphs with Δ > 0, and a Δ = 0 control. The fraction
-with no closed form runs 1 % → 61 % across n = 8…11 in the top 100 against 0 % → 14 % in the
-random sample — the same direction on all four sizes where the comparison exists.
+with no relation found runs 1 % → 61 % across n = 8…11 in the top 100 against 0 % → 14 % in
+the random sample — the same direction on all four sizes where the comparison exists.
 
 **But the threshold sealed before any graph was measured required that gap to reach 0.25 on
 three of the four sizes, and it does so on one. The recorded verdict is therefore *not
@@ -117,7 +119,7 @@ invisible to the comparison. Completeness still rests on the `geng` part-sum and
 | 8 | 0.46784372984022411 | root of x⁴−x³+23x²−155x+158 in (3,4), minus 3 | **4** | 3 | `` GCQb`o `` | 10 | 0.357 | 3 | 8 |
 | 9 | 0.66666666666666667 | 2/3 | 1 | 4 | `HCRbdO{` | 15 | 0.417 | 3 | 12 |
 | 10 | 0.70710678118654752 | 1/√2 | 2 | 4† | `` ICRb`yiu? `` | 20 | 0.444 | 3 | 16 |
-| 11 | **0.7748885327…** | no closed form; proved interval below | **> 48** | — | `` J?`D@pgd?{? `` | 17 | 0.309 | **4** | **2** |
+| 11 | **0.7748885327…** | no relation of degree ≤ 48 found; proved interval below | **> 48** | — | `` J?`D@pgd?{? `` | 17 | 0.309 | **4** | **2** |
 
 **d\* is a lower bound from a non-convex heuristic, not a proved dimension.** It is the
 smallest dimension in which an orthogonal representation attaining the bound was *found*,
@@ -356,9 +358,9 @@ top 100 by Δ (**A**), a uniform random sample of the same size among graphs wit
 and 27 were declined by the instrument. Sealed as `PREREGISTRATION_STAGE9.md` before the
 first measurement; full account in `REPORT_STAGE9.md`.
 
-> **Extremal graphs are algebraically harder than typical ones.** The fraction of graphs
-> with no closed form runs **1 % → 61 %** across n = 8…11 in the top 100 (0.01, 0.10,
-> 0.28, 0.61), against **0 % → 14 %** in a random sample of the same size (0.00, 0.00,
+> **The top hundred by Δ at each size are algebraically harder than typical graphs.** The
+> fraction with no relation found runs **1 % → 61 %** across n = 8…11 in the top 100 (0.01,
+> 0.10, 0.28, 0.61), against **0 % → 14 %** in a random sample of the same size (0.00, 0.00,
 > 0.07, 0.14). The sign is the same on all four sizes.
 >
 > **The sealed threshold was not met, and it is not being lowered.** The hypothesis that

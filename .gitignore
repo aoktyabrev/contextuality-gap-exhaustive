@@ -78,3 +78,5 @@ sources/letchford_theta_survey.txt
 sources/quadc5_authors_repo/
 #   the quantum-graphs database carries no rights statement; run_db_compare.py fetches it
 sources/quantum_graphs/
+sources/arxiv_1301.1493_abs.html
+sources/crossref_jsc_2013_09_003.json

@@ -385,6 +385,21 @@ reads. Deleting it and re-running `run_0c.py` also works — the chunk checkpoin
   the paper's abstract back to back, as one text, and treat any place the summary promises
   more as a defect.
 
+  **Presence is not placement, and the check has to test placement too.** A caveat that is
+  in the public text but twelve paragraphs down is not doing the job the abstract's version
+  of it does. On 2026-09-07 the README carried «that no other graph of the billion is higher
+  is measured, not proved» — correctly, but 11 484 characters in, while the paper's abstract
+  puts the same boundary in its opening paragraph, in bold, as the first thing it says after
+  the result. The opening summary is the only part most readers will read; a boundary that
+  matters belongs where the abstract put it, not merely somewhere in the file. The sentence
+  now stands at character 658, in the first paragraph, in the abstract's own words.
+
+  Nothing was *claimed* wrongly in either case — README said «the maximum for every size
+  determined» and «the value … is **proved**», which is exactly right. That is what makes
+  this a separate rule: **the "does the summary promise more?" test passes and the document
+  can still mislead by ordering.** So compare the summary against the abstract twice: once
+  for what each says, once for what each says *first*.
+
   **Three instances in three days, and the shape is identical every time:** a fact changes,
   the edit lands where the change was noticed, and the *other* places that asserted the old
   fact keep asserting it — the database's unavailability, Stage 9's direction as fact, and
@@ -392,6 +407,42 @@ reads. Deleting it and re-running `run_0c.py` also works — the chunk checkpoin
   landed on the most sensitive subject there is, other people's rights. So the check is not
   "did I update the text": it is **grep for the old claim and confirm zero hits** before
   calling an edit done.
+
+- **The showcase titles differ from the paper's title on purpose. This is a decision, not an
+  oversight — do not "fix" it.** `README.md`, `CITATION.cff` and the Zenodo record are titled
+  *Exact contextuality gaps for graphs up to eleven vertices*; the paper is titled *How large
+  can ϑ(G) − α(G) be? Certified values from an exhaustive search through eleven vertices, and
+  where exactness stops*. The first three name the **repository**, the fourth names the
+  **paper**, and the step 7 brief settled that the title is edited only in the paper's own
+  source. The three showcase titles are deliberately identical to each other.
+
+  Reviewed again on 2026-09-07 against the paper and knowingly kept. The one thing that *was*
+  changed there is a different defect: the Zenodo record's subtitle promised «certified
+  maximizers» while `CITATION.cff`'s own abstract says the maximality is **not** certified —
+  the showcase contradicting itself, which is worse than differing from the paper. That is now
+  «certified values». **The word "Exact" in the three titles stays**, even though exactness
+  stops at n = 11, because they describe the archive and not the claim.
+
+- **Any sweep over the tree includes `papers/` EXPLICITLY, despite `.gitignore`.** This is a
+  standing rule, not a suggestion. `papers/*.md` and `papers/*.pdf` are gitignored, so any
+  corpus built from what git tracks — `git grep`, `git ls-files`, a `ripgrep` default run,
+  and above all **an unpacked release archive** — silently omits the two manuscripts. That is
+  how "withdrew" survived in `papers/paper_B_stability_not_accuracy.md` for two days after
+  commit `89bd3cb` swept seven other places: the verification ran `grep -rl "withdrew" .`
+  inside `/tmp/v26/contextuality-gap-exhaustive-2.6`, the downloaded v2.6 zip. The grep
+  carried no exclusion flag and was not at fault; **the corpus was**. The archive contains
+  only tracked files, so the clean zero it returned was a true answer to a weaker question
+  than the one being asked.
+
+  The failure mode generalises past `papers/`: **a negative result is only as good as the set
+  it was taken over, and the set is worth naming out loud every time.** Sweeping the release
+  archive is the right check for "did we ship it"; it is never the check for "does the claim
+  still stand anywhere". Run the second over the working tree, with `papers/` named.
+
+  The sibling of this is searching the *index* instead of the *material*: the customary nauty
+  citation was declared unavailable because `SOURCES.md` had no entry for it, while
+  `sources/probe_nauty.html` had carried McKay's own "please cite this paper" line with its
+  DOI since 2026-08-19. `SOURCES.md` is a pointer to the evidence, not the evidence.
 
 - **Correcting a claim means sweeping EVERY text in the project at once, not the document
   where it was noticed.** Fourth instance in a row, same shape: the redistribution sentence
