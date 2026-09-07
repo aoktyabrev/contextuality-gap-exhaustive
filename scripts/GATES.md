@@ -69,6 +69,22 @@ and a difference that appears under one extractor and not the other is an extrac
 artefact rather than a fact about the document. That distinction has already been load
 bearing twice.
 
+**And here is what two extractors do NOT buy you.** They cross-check each other, so they
+catch anything one of them does and the other does not. They are blind by construction to
+anything *both* do — and a shared encoding quirk is exactly that. On 2026-09-07 a comparison
+of the typeset abstract against its HTML version reported that Δ had vanished from the
+paper, **and both extractors agreed**, which by the paragraph above reads as evidence that
+the difference is real. It was not. xelatex sets `\Delta` with a glyph both extractors read
+back as **U+2206 INCREMENT (∆)**, not U+0394 GREEK CAPITAL DELTA (Δ); the comparison's
+character class covered the Greek block and not U+2206, so the token silently dropped out.
+The character was in the document 49 times, in both extractions.
+
+So agreement between the two is **not** a guarantee that a difference is real; it only rules
+out one extractor misbehaving alone. What settled it was neither extractor: reading the
+generated `.tex` (`\ensuremath{\Delta}` was plainly there) and **counting occurrences
+instead of trusting a zero**. Both are the same habit the `sources/` trap teaches — go to the
+material, and never accept a zero you have not tried to falsify.
+
 ## The negative tests, by gate
 
 Each row is a mutation applied to the real tree, the gate run against it, and the tree then

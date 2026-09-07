@@ -157,6 +157,14 @@ def inline(t):
         t = t.replace("\\" + ch, tok)
     t = esc(t)
     t = mathify(t)
+    # Digit-group separators become THIN and UNBREAKABLE.  Written as ordinary spaces in the
+    # source, TeX is free to break "1 006 700 565" at any of the three, and once the abstract
+    # grew it did: the count broke across the page 1/2 boundary, printing "over all 1" at the
+    # foot of one page and "006 700 565" at the head of the next, which reads as two
+    # quantities rather than one.  In a paper whose subject IS that number, that is a defect
+    # and not a typographic nicety.  Runs after esc(), which would otherwise eat the
+    # backslash, and after code spans have been stashed, so graph6 and SHA-256 are untouched.
+    t = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", r"\\,", t)
     # emphasis after escaping, so ** survives esc() untouched
     t = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", t, flags=re.S)
     t = re.sub(r"(?<![\w*])\*([^*\n]+?)\*(?![\w*])", r"\\emph{\1}", t)

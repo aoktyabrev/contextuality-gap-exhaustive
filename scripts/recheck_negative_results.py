@@ -151,12 +151,27 @@ def recheck_extremal():
             occ.append((i, line.strip()))
     for k, (i, line) in enumerate(occ, 1):
         print("    #%d  line %-5d %s" % (k, i, line[:88]))
+    # The expected count is a moving target, and it moves for reasons that are recorded
+    # rather than absorbed.  7 when the table was made; 5 after 2026-09-06, when the
+    # abstract cell and its Appendix A twin were rewritten because "extremal graphs" reads
+    # as "maximizers" while the sample is the top 100 by gap; 3 after 2026-09-07, when the
+    # abstract was rewritten to be self-contained and its two remaining uses ("the extremal
+    # problem it poses", "whether the extremal value can be given exactly") went with it.
+    # What must NOT change is the property the whole exercise was about: the word is never
+    # applied to graphs.  That is the real assertion below; the count is a tripwire that
+    # forces a human to look whenever the text moves.
     print("\n  reported then : 7 occurrences, #3 the abstract and #7 the Appendix A row")
-    print("  found now     : %d occurrences; #3 and #7 were rewritten on 2026-09-06"
+    print("  found now     : %d occurrences (7 -> 5 on 2026-09-06, 5 -> 3 on 2026-09-07)"
           % len(occ))
-    ok = len(occ) == 5 and not any("Extremal graphs" in l for _, l in occ)
-    print("  VERDICT       : %s" % ("agrees; the two rewritten cells are gone and the "
-                                    "other five stand." if ok else "DOES NOT AGREE."))
+    applied_to_graphs = [l for _, l in occ
+                         if re.search(r"[Ee]xtremal\s+graphs", l)]
+    print("  applied to GRAPHS rather than to the problem: %d" % len(applied_to_graphs))
+    for l in applied_to_graphs:
+        print("       %s" % l[:88])
+    ok = len(occ) == 3 and not applied_to_graphs
+    print("  VERDICT       : %s"
+          % ("agrees; three uses remain and none of them calls a graph extremal."
+             if ok else "DOES NOT AGREE — read the occurrences above before changing this."))
     return ok
 
 
