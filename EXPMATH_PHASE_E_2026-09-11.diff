@@ -1,0 +1,43 @@
+--- /tmp/claude-1000/-home-artem-QUADC5/28a0ec78-55f6-4e9c-9bc1-266d6d53d98e/scratchpad/paper_A_before4.md	2026-09-11 04:55:22.181800967 +0000
++++ papers/paper_A_contextuality_gaps.md	2026-09-11 04:55:31.065813814 +0000
+@@ -1,6 +1,6 @@
+ ---
+ title: "How large can ϑ(G) − α(G) be? Certified values from an exhaustive search through eleven vertices, and where exactness stops"
+-author: "Artem Oktiabrev (Independent researcher, Ukraine; ORCID 0009-0003-3626-2002)"
++author: "Artem Oktiabrev (Independent researcher, Ukraine; ORCID 0009-0003-3626-2002; aoktyabrev@gmail.com)"
+ status: "WORKING DRAFT — source annotations [src: ...] are retained deliberately and are removed only at final typesetting"
+ ---
+ 
+@@ -17,22 +17,21 @@
+ ## Abstract
+ 
+ The Lovász theta function and the independence number satisfy α(G) ≤ ϑ(G). We determine
+-the largest gap Δ(G) = ϑ(G) − α(G) on n vertices for every n ≤ 11, enumerating all connected
+-graphs — 1 006 700 565 at the last size — and computing Δ for each **[measured]**. For each
+-maximizer we establish ϑ by an exact certificate, not by numerical fit **[proved]**. **The
+-value of a named graph is proved; its maximality over a billion graphs is not.** We prove
+-that ϑ of the eight-vertex maximizer is a root of x⁴ − x³ + 23x² − 155x + 158 with Galois
+-group S₄, and that ϑ of the eleven-vertex maximizer lies in a rational interval of width
+-4.4·10⁻¹¹, separated from the runner-up **[proved]**. We refute our own conjecture on
+-inheritance between independence-number layers; the refutation is a disjunction and not one
+-certified counterexample, because twelve vertices were never enumerated. Every stage was
+-preregistered and sealed before its data existed.
++the largest gap Δ(G) = ϑ(G) − α(G) on n vertices for every n ≤ 11, computing Δ for all
++1 006 700 565 connected graphs at the last size **[measured]**. For each maximizer we
++establish ϑ by an exact certificate, not by numerical fit **[proved]**. **The value of a
++named graph is proved; its maximality over a billion graphs is not.** We prove that ϑ of the
++eight-vertex maximizer is a root of x⁴ − x³ + 23x² − 155x + 158 with Galois group S₄, and
++that ϑ of the eleven-vertex maximizer lies in a rational interval of width 4.4·10⁻¹¹,
++separated from the runner-up **[proved]**. We refute our own conjecture on inheritance
++between independence-number layers; the refutation is a disjunction, since twelve vertices
++were never enumerated. Every stage was preregistered and sealed before its data existed.
+ 
+ **Keywords:** Lovász theta function; independence number; exhaustive enumeration; exact
+ certificates; semidefinite programming; preregistration
+ 
+ **Word count:** 10 463 words of main text (§1–§8, excluding abstract, tables, references
+-and the appendix); 13 455 for the whole document
++and the appendix); 13 445 for the whole document
+ 
+ ---
+ 

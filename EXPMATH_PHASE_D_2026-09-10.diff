@@ -1,0 +1,30 @@
+--- /tmp/claude-1000/-home-artem-QUADC5/28a0ec78-55f6-4e9c-9bc1-266d6d53d98e/scratchpad/paper_A_before3.md	2026-09-10 17:01:10.859643824 +0000
++++ papers/paper_A_contextuality_gaps.md	2026-09-10 17:01:51.042035656 +0000
+@@ -1,6 +1,6 @@
+ ---
+ title: "How large can ϑ(G) − α(G) be? Certified values from an exhaustive search through eleven vertices, and where exactness stops"
+-author: "Artem Oktiabrev (ORCID 0009-0003-3626-2002)"
++author: "Artem Oktiabrev (Independent researcher, Ukraine; ORCID 0009-0003-3626-2002)"
+ status: "WORKING DRAFT — source annotations [src: ...] are retained deliberately and are removed only at final typesetting"
+ ---
+ 
+@@ -24,14 +24,15 @@
+ that ϑ of the eight-vertex maximizer is a root of x⁴ − x³ + 23x² − 155x + 158 with Galois
+ group S₄, and that ϑ of the eleven-vertex maximizer lies in a rational interval of width
+ 4.4·10⁻¹¹, separated from the runner-up **[proved]**. We refute our own conjecture on
+-inheritance between independence-number layers. Every stage was preregistered and sealed
+-before its data existed.
++inheritance between independence-number layers; the refutation is a disjunction and not one
++certified counterexample, because twelve vertices were never enumerated. Every stage was
++preregistered and sealed before its data existed.
+ 
+ **Keywords:** Lovász theta function; independence number; exhaustive enumeration; exact
+ certificates; semidefinite programming; preregistration
+ 
+-**Word count:** 10 436 words of main text (§1–§8, excluding abstract, tables, references
+-and the appendix); 13 395 for the whole document
++**Word count:** 10 463 words of main text (§1–§8, excluding abstract, tables, references
++and the appendix); 13 455 for the whole document
+ 
+ ---
+ 

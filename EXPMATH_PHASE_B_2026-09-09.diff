@@ -1,0 +1,158 @@
+--- /tmp/claude-1000/-home-artem-QUADC5/28a0ec78-55f6-4e9c-9bc1-266d6d53d98e/scratchpad/paper_A_before.md	2026-09-09 14:16:18.931121363 +0000
++++ papers/paper_A_contextuality_gaps.md	2026-09-09 14:22:06.316945386 +0000
+@@ -157,12 +157,17 @@
+ files from the address below and verifies them against those checksums before use
+ `[src: SOURCES.md §S14, §S15.4, accessed 2026-08-27]`.
+ 
+-> **Cite the database at `https://codetables.de/larsed/quantum_graphs/`.** [2] Its earlier home
+-> at `ii.uib.no/~larsed/quantum_graphs/` returns HTTP 404 and has done at least since
+-> 2026-08-20 `[src: SOURCES.md §S11]`; the Internet Archive holds that address's index page
+-> but never captured the data files behind it. We have not surveyed how the database is
+-> cited elsewhere and make no claim about it — we record only that the address it was
+-> published at no longer resolves and that the data are reachable at the one above.
++> **Cite the database by its DOI, `10.5281/zenodo.22644982`.** [2] It acquired that identifier
++> on 2026-09-09, when the files were deposited on Zenodo with the consent of L. E. Danielsen
++> and under the CC BY 4.0 licence he chose for the record; the record carries the six authors
++> of [1], in the order of that paper, and the present author appears on it only as data
++> curator. The files are also served at `https://codetables.de/larsed/quantum_graphs/`, which
++> is where they were fetched from. The database's earlier home at
++> `ii.uib.no/~larsed/quantum_graphs/` returns HTTP 404 and has done at least since 2026-08-20
++> `[src: SOURCES.md §S11]`; the Internet Archive holds that address's index page but never
++> captured the data files behind it. We have not surveyed how the database is cited elsewhere
++> and make no claim about it — we record only that the address it was published at no longer
++> resolves and that the data are reachable at the two above.
+ 
+ **What follows is therefore not a comparison of two totals but two independent
+ enumerations, fourteen years apart, matched graph by graph.**
+@@ -1136,9 +1141,12 @@
+ 
+ ## 8. Data, code and reproducibility
+ 
+-Repository: `https://github.com/aoktyabrev/contextuality-gap-exhaustive`.
+-Concept DOI `10.5281/zenodo.22031808`, which always resolves to the current version; the
+-version described here is `10.5281/zenodo.22324644` [10] `[src: CITATION.cff; README.md]`.
++**Data availability statement.** The data that support the findings of this study are openly
++available in Zenodo at `https://doi.org/10.5281/zenodo.22031808` [10] — the concept DOI, which
++always resolves to the current version; the version described here is
++`10.5281/zenodo.22324644` `[src: CITATION.cff; README.md]`. The third-party database used for
++the cross-check of §1.2 is openly available in Zenodo at `https://doi.org/10.5281/zenodo.22644982`
++[2]. Code: `https://github.com/aoktyabrev/contextuality-gap-exhaustive`.
+ 
+ - **`scripts/verify_seals.sh`** checks that every preregistration is byte-identical to what
+   was sealed and that each sealing commit precedes the data. It requires the git history; a
+@@ -1149,13 +1157,16 @@
+   sweep re-run — and exits non-zero if any published number differs. Two of its steps need
+   the network; the next item says which and why.
+ - **Two of those runners need the network, and the rebuild is therefore not offline.** The
+-  2012 database carries no rights statement, so this repository does not redistribute it;
+-  `run_db_compare.py` and `run_n8_three_way.py` **fetch** it from `codetables.de` and check
+-  the bytes against the SHA-256 sums committed here before use. A reader thus verifies the
+-  same bytes we used without our having republished them, but a machine with no network
+-  cannot run those two steps. The eight-vertex file of arXiv:2605.12828 needs no fetch: the
+-  authors' Zenodo archive [12] is CC BY 4.0, so that copy is redistributed here and is what
+-  §1.2.2 reads. The check below is the one that needs nothing at all.
++  page the 2012 database is served from carries no rights statement, so this repository does
++  not redistribute it; `run_db_compare.py` and `run_n8_three_way.py` **fetch** it from
++  `codetables.de` and check the bytes against the SHA-256 sums committed here before use. A
++  reader thus verifies the same bytes we used without our having republished them, but a
++  machine with no network cannot run those two steps. Since 2026-09-09 the same files also
++  have an archival home with a licence and a permanent identifier — doi:10.5281/zenodo.22644982
++  [2], CC BY 4.0 — so a reader who prefers a citable copy has one; the runners were left
++  pointing at the address they were written against. The eight-vertex file of
++  arXiv:2605.12828 needs no fetch: the authors' Zenodo archive [12] is CC BY 4.0, so that
++  copy is redistributed here and is what §1.2.2 reads. The check below is the one that needs nothing at all.
+ - **The eleven-vertex sweep is deliberately not re-run** by that script: it is 71.8 hours, and
+   its artefacts are therefore treated as input data rather than as script outputs. This
+   exclusion is named in the comparator, with its reason, and the count of skipped files is
+@@ -1180,9 +1191,17 @@
+ not be made. The database is the work of E. Amselem, L. E. Danielsen, A. J. López-Tarrida,
+ J. R. Portillo, M. Bourennane and A. Cabello, and is cited above.
+ 
+-**Disclosure of AI use.** This work was carried out with the assistance of a large language
+-model, **Claude Opus 5** (Anthropic), used as a research and development tool in two modes,
+-both under the author's direction:
++### Declaration of AI use
++
++*Placement note for typesetting: Taylor & Francis requires a specific statement of AI usage
++disclosure in every article submission, but its group-level policies name a required section
++only for particular cases (methods section for AI used as part of the research methodology or
++of a literature review; figure legend for AI-assisted figures; acknowledgements for
++translation checking). The section this declaration belongs in is fixed by the journal's own
++Instructions for Authors* `[src: EXPMATH_PHASE_A_2026-09-09.md, UNVERIFIED item 2]`.
++
++**Tool and version.** Claude Opus 5 (Anthropic), used as a research and development tool in
++two modes, both under the author's direction:
+ 
+ - **architect** — specifications, preregistrations and the review of stage reports;
+   Opus 5 through the web interface;
+@@ -1190,12 +1209,35 @@
+   verification tooling; Claude Code, Opus 5 with 1M context, on a Claude Max plan.
+ 
+ The same model configuration was used throughout the campaign; it was not changed between
+-stages. The repository's history is dated from its first commit, the sealed Stage 0
+-preregistration, `dc07d1f` of 2026-08-19 16:55 UTC. The division of labour was that the
+-research question of each stage, the acceptance and kill-criteria, and the preregistered
+-predictions were formulated in dialogue and sealed, with a SHA-256 hash committed,
+-**before** that stage's data existed; the enumeration code, the certificate construction
+-and the checking scripts were written and run by the assistant, under that specification.
++stages.
++
++**What the model did, and what it did not do.** The model wrote code. Every number reported
++here is the output of a deterministic solver or of exact arithmetic executed by that code,
++and the decisive step of every claim tagged **[proved]** is verified in exact rational
++arithmetic, with no floating-point number in it. **No output of the model entered the data.**
++Where a value was found by search — an integer-relation candidate, a numerical optimum — the
++finding is treated as a hypothesis and the result is the certificate that follows it, whose
++verification is a finite mechanical check independent of how the candidate was found (§3.3,
++§4.2). `[[AUTHOR TO CONFIRM before submission: one sentence on the manuscript text itself —
++Taylor & Francis does not permit generative AI to produce a first draft of a manuscript or of
++any of its sections, so the declaration must state plainly how the prose of this paper was
++produced.]]`
++
++**Originality and accuracy.** The originality and accuracy of the content have been confirmed
++by the author. `[[AUTHOR TO CONFIRM]]`
++
++**Terms of use.** The author has checked the terms of use of the tool named above and
++confirms its suitability for use in a publication. `[[AUTHOR TO CONFIRM]]`
++
++**Responsibility.** The author takes full responsibility for the integrity of the whole
++content of this paper, including the accuracy of its references.
++
++**Division of labour.** The research question of each stage, the acceptance and kill-criteria,
++and the preregistered predictions were formulated in dialogue and sealed, with a SHA-256 hash
++committed, **before** that stage's data existed; the enumeration code, the certificate
++construction and the checking scripts were written and run by the assistant, under that
++specification. The repository's history is dated from its first commit, the sealed Stage 0
++preregistration, `dc07d1f` of 2026-08-19 16:55 UTC.
+ 
+ **One limitation of that setup, stated rather than left to be inferred.** There was no
+ independent cross-check by a different model family: both modes used the same underlying
+@@ -1204,8 +1246,6 @@
+ fact that the decisive claims reduce to arithmetic a reader can check without any model at
+ all.
+ 
+-The author takes full responsibility for the contents of this paper.
+-
+ **What lets a reader check it independently, which is the point of the disclosure.** No claim
+ here rests on the assistant's say-so, and none rests on a solver's either. Every value
+ tagged **[proved]** is backed by an explicit certificate in exact arithmetic whose
+@@ -1239,12 +1279,14 @@
+    `[src: SOURCES.md §S16, accessed 2026-08-19]`
+ 
+ 2. E. Amselem, L. E. Danielsen, A. J. López-Tarrida, J. R. Portillo, M. Bourennane and
+-   A. Cabello, *Database of Quantum Graphs* [data set],
+-   `https://codetables.de/larsed/quantum_graphs/`, accessed 2026-08-27. The index page
+-   carries that title and neither an author line nor a date; the attribution is the one
+-   given in §1.2. The address at which the database was published,
++   A. Cabello, *Database of Quantum Graphs* [data set], Zenodo, 2026.
++   doi:10.5281/zenodo.22644982. Deposited 2026-09-09 with the consent of L. E. Danielsen,
++   under CC BY 4.0, from the files served at `https://codetables.de/larsed/quantum_graphs/`,
++   accessed 2026-08-27; the deposit is byte-identical to those files. The source page carries
++   the title and neither an author line nor a date; the attribution is the one given in §1.2
++   and is the one the record carries. The address at which the database was published,
+    `ii.uib.no/~larsed/quantum_graphs/`, has returned HTTP 404 at least since 2026-08-20.
+-   `[src: SOURCES.md §S11, §S14]`
++   `[src: SOURCES.md §S11, §S14; ZENODO_QUANTUM_GRAPHS_PUBLISHED_2026-09-09.md]`
+ 
+ 3. A. Cabello, S. Severini and A. Winter, *Graph-theoretic approach to quantum
+    correlations*, Phys. Rev. Lett. **112** (2014), 040401.

@@ -1,0 +1,249 @@
+--- /tmp/claude-1000/-home-artem-QUADC5/28a0ec78-55f6-4e9c-9bc1-266d6d53d98e/scratchpad/paper_A_before5.md	2026-09-11 05:15:05.939921983 +0000
++++ papers/paper_A_contextuality_gaps.md	2026-09-11 05:15:35.956241050 +0000
+@@ -30,8 +30,8 @@
+ **Keywords:** Lovász theta function; independence number; exhaustive enumeration; exact
+ certificates; semidefinite programming; preregistration
+ 
+-**Word count:** 10 463 words of main text (§1–§8, excluding abstract, tables, references
+-and the appendix); 13 445 for the whole document
++**Word count:** 11 515 words of main text (§1–§8, excluding abstract, tables, references
++and the appendix); 14 542 for the whole document
+ 
+ ---
+ 
+@@ -131,6 +131,12 @@
+ 
+ #### 1.2.1 The per-graph comparison
+ 
++**Table 1.** Per-graph comparison of the 2012 database with this work's sweep, n = 5…10.
++Columns: the number of graphs with ϑ > α in the database; the number in our sweep at threshold
++τ = 10⁻⁶; graphs listed only by the database; graphs listed only by us; disagreements in α over
++the graphs common to both; and the largest absolute difference in ϑ over those graphs. The two
++sets are compared as graph6 strings.
++
+ | n | database | ours (τ = 10⁻⁶) | only theirs | only ours | α mismatches | max \|Δϑ\| |
+ |--:|--:|--:|--:|--:|--:|--:|
+ | 5 | 1 | 1 | 0 | 0 | 0 | 3.2·10⁻⁵ |
+@@ -160,6 +166,11 @@
+ independent methods, with 1ᵀX1 > α, hence ϑ > α in exact rational arithmetic **[proved]**
+ `[src: runners/certify_db_extras.py; results/report_db_extras_certified.json]`:
+ 
++**Table 2.** The eight ten-vertex graphs that our sweep reports with ϑ > α and the 2012
++database does not list. Columns: the graph6 code; the independence number α; the lower bound on
++1ᵀX1 carried by that graph's exact primal certificate; and the lower bound on ϑ − α that
++follows from it. Both bounds are exact rationals, printed here in decimal.
++
+ | graph6 | α | proved 1ᵀX1 ≥ | proved gap ≥ |
+ |---|--:|---|---|
+ | `` I?`e`qqUo `` | 4 | 4.002735945 | 2.736·10⁻³ |
+@@ -191,6 +202,12 @@
+ same 498 graphs at 10⁻⁵, 10⁻⁶ and 10⁻⁷, so what follows is a comparison of sets and not of
+ counts **[measured]**.
+ 
++**Table 3.** Three-way comparison at n = 8 between the authors' 2026 enumeration, the 2012
++database, and this work. Rows: the number of graphs with ϑ > α; whether that set is identical
++to the other two as a set of graph6 strings; and the number of disagreements in α, with the
++population each was checked over. A dash marks a comparison that does not arise for that
++column.
++
+ | | authors, 2026 | database, 2012 | ours, 2026 |
+ |---|--:|--:|--:|
+ | graphs with ϑ > α at n = 8 | 498 | 498 | 498 |
+@@ -334,6 +351,10 @@
+ **[measured, on one machine; these are timings and they are machine-dependent]**
+ `[src: runners/run_filter_cost.py; results/report_filter_cost.json]`:
+ 
++**Table 4.** Cost of the two filter steps at n = 11, measured on 3000 graphs drawn from six
++`geng` slices. Rows: the batched computation of α; the exact computation of χ(Ḡ); and their
++total. Times are microseconds per graph, on one machine.
++
+ | step | cost per graph |
+ |---|--:|
+ | α, batched | 121 µs |
+@@ -344,6 +365,12 @@
+ distribution of solver times at n = 11 is heavily tailed. From 40 000 rows drawn at random
+ across the whole eleven-vertex table **[measured]**:
+ 
++**Table 5.** Distribution of SDP solve time at n = 11, from 40 000 rows drawn at random across
++the eleven-vertex table. Columns: the median, the 90th and 99th percentiles, the largest single
++solve time recorded, and the share of total solver time spent on the slowest one per cent.
++Times in microseconds per graph. The eleven-vertex run stored only the rows with Δ > 0, so
++these quantiles are over the positive-gap graphs that reached a solver.
++
+ | median | 90th pct | 99th pct | maximum seen | share of all solver time in the top 1 % |
+ |--:|--:|--:|--:|--:|
+ | 5 097 µs | 10 944 µs | 317 276 µs | 1 865 245 µs | **44.4 %** |
+@@ -372,6 +399,12 @@
+ per solve**. A 40 000-row sample of recorded times gives 15 048 µs — **9 % apart, and that
+ agreement is the independent check**.
+ 
++**Table 6.** Sweep cost at n = 11 with and without the filter. Columns: mean time per graph,
++and the wall-clock time projected on seven cores. Rows: the run as it was made, with the
++filter; the same sweep without it; and the two ratios between them — SDP cost to filter cost
++per graph, and projected total to observed total. The filtered figures come from the run's own
++recorded total; the unfiltered line is a projection, as no such run was made.
++
+ | | per graph | projected on 7 cores |
+ |---|--:|--:|
+ | with the filter | 1 797 µs | 71.8 h |
+@@ -410,6 +443,11 @@
+ hundreds of orders, a stalled one gains nothing **[measured]**
+ `[src: runners/run_stall_vs_time.py; results/report_stall_vs_time.json]`:
+ 
++**Table 7.** Refinement stalls against solve time at n = 9, on the zero-gap graphs that reached
++a solver. Rows: four bands of the solve-time distribution. Columns: the band's median solve
++time in milliseconds; and the number of graphs, out of a 40-graph sample from that band, whose
++refinement stalled by the residual-scaling test stated in this section.
++
+ | band of solve time | median | refinement stalls |
+ |---|--:|--:|
+ | top 1 % | 226.88 ms | **38 / 40 = 95 %** |
+@@ -424,6 +462,11 @@
+ But the two top bands are *both* 100 % rank ≥ 3, so rank cannot distinguish them, and holding
+ the rank fixed leaves the effect standing:
+ 
++**Table 8.** The same stall counts at n = 9 with the rank of the primal optimum held fixed.
++Rows: rank 4 and rank 5. Columns: stalls out of 22 graphs in the slow band and out of 22 in the
++upper band, each with that band's median solve time in milliseconds; and the p-value of
++Fisher's exact test between the two bands at that rank.
++
+ | rank | slow band | upper band | Fisher |
+ |--:|---|---|--:|
+ | 4 | 22 / 22 = 100 % (median 226 ms) | 11 / 22 = 50 % (median 45 ms) | p ≈ 9·10⁻⁵ |
+@@ -437,6 +480,11 @@
+ **[measured]** — the populations are inverted, so the n = 11 tail is a *positive-gap*
+ phenomenon and the experiment had to follow it there.
+ 
++**Table 9.** Refinement stalls against solve time at two sizes. Rows: four bands of the
++solve-time distribution. Columns: n = 9 on the zero-gap graphs, and n = 11 on the positive-gap
++graphs. Each cell gives the share of that band's sample which stalled, the size of the sample,
++and the band's median solve time in milliseconds.
++
+ | band of solve time | n = 9 (Δ = 0) | n = 11 (Δ > 0) |
+ |---|--:|--:|
+ | top 1 % | 95 % of 40, at 226.88 ms | **88 % of 25, at 498.57 ms** |
+@@ -495,6 +543,11 @@
+ 
+ ### 3.1 The table
+ 
++**Table 10.** The series over n = 5…11. Columns: the size n; Δ_max as a decimal; its exact
++closed form where one exists; the degree of ℚ(ϑ) over ℚ; d\*; the graph6 code of the maximizer;
++and that graph's edge count, independence number, and automorphism group order. The paragraph
++below the table states what is proved and what is measured in each column.
++
+ | n | Δ_max | exact value | deg ℚ(ϑ) | d\* | maximizer (graph6) | \|E\| | α | \|Aut\| |
+ |--:|---|---|--:|--:|---|--:|--:|--:|
+ | 5 | 0.23606797749978970 | √5 − 2 | 2 | 3 | `DUW` | 5 | 2 | 10 |
+@@ -582,6 +635,10 @@
+ **What “proved” means here.** The verification is carried out in exact arithmetic over
+ ℚ(ϑ), with no floating point in the decisive layer `[src: quadc5/numfield.py]`:
+ 
++**Table 11.** The two exact checks that establish ϑ of the eight-vertex maximizer. Rows: the
++primal certificate and the dual certificate. Columns: the conditions verified, and the
++inequality each one yields. All arithmetic is over ℚ(ϑ).
++
+ | | check | conclusion |
+ |---|---|---|
+ | primal | X symmetric, Tr X = 1, X_ij = 0 on all ten edges, 1ᵀX1 = ϑ, X ⪰ 0 | ϑ(G) ≥ ϑ |
+@@ -610,6 +667,11 @@
+ **ascending** integer-relation search (PSLQ, degrees 1, 2, 3, 4, coefficient bound 10⁶,
+ tolerance 10^−(D−3)), the first relation returned is **[measured]**:
+ 
++**Table 12.** Ascending integer-relation search on the exact eight-vertex root, truncated to D
++significant digits. Columns: D; the first relation PSLQ returns at that precision; and whether
++that relation is the true minimal polynomial or a spurious one. Search parameters: degrees 1 to
++4, coefficient bound 10⁶, tolerance 10^−(D−3).
++
+ | D (digits) | first relation found | verdict |
+ |--:|---|---|
+ | 16 | 509 t³ − 2358 t² + 1577 t + 1661 | spurious |
+@@ -781,6 +843,11 @@
+ subset. The two transfer bounds involved have these feeding terms, all from the sweeps
+ **[measured]**:
+ 
++**Table 13.** The terms feeding the two transfer bounds. Rows: T(12,5) as the maximum of D(m,
++m−6), and T(13,5) as the maximum of D(m, m−7). Columns: the feeding value at each m from 7 to
++12, and the maximum over the row. A dash marks an m outside the range of that bound; m = 12 was
++never enumerated.
++
+ | | m = 7 | m = 8 | m = 9 | m = 10 | m = 11 | m = 12 | max |
+ |---|--:|--:|--:|--:|--:|--:|--:|
+ | **T(12,5)** = max D(m, m−6) | 0 | 0.3431458 | **0.6666667** | 0.5507551 | 0.4678438 | — | **2/3** |
+@@ -820,6 +887,10 @@
+ 
+ What survives is narrower and is a fact about two sizes rather than a technique:
+ 
++**Table 14.** The upper layers at the two sizes where equality was checked by complete
++enumeration. Columns: the size n; the range of layers with a ≥ 5; the number of graphs in those
++layers; that number as a share of the sweep at that size; and the status of the check.
++
+ | n | layers a ≥ 5 | graphs there | share of the sweep | status |
+ |--:|---|---:|---:|---|
+ | 9 | a = 5…8 | 22 922 | 8.78 % | verified equal by complete enumeration **[measured]** |
+@@ -838,6 +909,10 @@
+ 
+ The honest accounting of the replacement rule is this:
+ 
++**Table 15.** How many data points decide each constant in the replacement rule. Rows: the
++constant 5, and the constant 6. Column: the number of points at which that constant changes the
++verdict, as distinct from points that agree with it without testing it.
++
+ | constant | points where it actually **decides** the verdict |
+ |---|---:|
+ | the **5** | **9** |
+@@ -866,6 +941,10 @@
+ A negative search result is worth exactly as much as the instrument that produced it, so the
+ instrument was measured on cases with known answers:
+ 
++**Table 16.** The directed search measured on cases whose answer is known in advance. Rows: two
++abilities of the search. Column: the number of control cases in which it succeeded, out of the
++number tried.
++
+ | ability | result |
+ |---|---|
+ | finds *an* exceedance of the transfer bound, when one exists | **10 of 10** |
+@@ -885,6 +964,10 @@
+ 0.360, 0.386, 0.404, … — while transfer bounds grow without that ceiling. The cycle beats the
+ transfer at a = 2, 3, 4 and loses from a = 5 on:
+ 
++**Table 17.** The odd cycle against the transfer bound in its own layer, a = 2…7. The row gives
++Δ(C_{2a+1}) − T(2a+1, a), so a positive entry is a cycle above the bound and a negative entry a
++cycle below it.
++
+ | a | 2 | 3 | 4 | **5** | 6 | 7 |
+ |---|---|---|---|---|---|---|
+ | Δ(C_{2a+1}) − T(2a+1, a) | +0.236 | +0.082 | +0.042 | **−0.082** | −0.262 | −0.358 |
+@@ -967,6 +1050,10 @@
+ The quantity everything below turns on is the fraction with no relation found, by size and
+ sample **[measured]** `[src: results/report_9b.json]`:
+ 
++**Table 18.** Fraction of graphs for which no integer relation was found, by size and sample.
++Columns: n = 8…11. Rows: sample A, the top 100 by Δ at that size; and sample B, a uniform
++random sample of the same size among graphs with Δ > 0. Entries are fractions of the sample.
++
+ | n | 8 | 9 | 10 | 11 |
+ |---|--:|--:|--:|--:|
+ | **A**, top 100 by Δ | 0.01 | 0.10 | 0.28 | **0.61** |
+@@ -993,6 +1080,10 @@
+ 
+ **All three sealed hypotheses failed their criteria [measured]:**
+ 
++**Table 19.** The three hypotheses sealed before the Stage 9 measurement. Columns: the
++hypothesis; the criterion as it was sealed; the result measured against that criterion; and the
++verdict.
++
+ | hypothesis | criterion (sealed) | result | verdict |
+ |---|---|---|---|
+ | H9-A — low degree is a property of the whole problem | ≥ 3 of 4 sizes with \|Δmedian\| ≤ 1 and \|Δfraction\| ≤ 0.15 | 2 of 4 | unresolved |
+@@ -1295,6 +1386,11 @@
+ 
+ ## Appendix A. What is proved, what is measured, what is observed
+ 
++**Table 20.** Every quantitative claim in this paper, with its tag and its location. Columns:
++the claim; its tag — proved, measured, observed, refuted, conditional, estimate, or not
++established — together with the qualification attached to it; and the section where the claim
++is made.
++
+ | claim | tag | where |
+ |---|---|---|
+ | ϑ(`` GCQb`o ``) is the root of x⁴ − x³ + 23x² − 155x + 158 in (3,4) | **proved** | §3.3 |

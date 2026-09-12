@@ -1,0 +1,63 @@
+{
+  "title": "Database of Quantum Graphs",
+  "publication_date": "2012",
+  "description": "<p>Archival copy of the <em>Database of Quantum Graphs</em>: tables of graphs <em>G</em> on fewer than 11 vertices for which &alpha;(<em>G</em>) &lt; &thetasym;(<em>G</em>), accompanying Amselem, Danielsen, L&oacute;pez-Tarrida, Portillo, Bourennane and Cabello, &ldquo;Experimental Fully Contextual Correlations&rdquo;, Phys. Rev. Lett. <strong>108</strong>, 200405 (2012). That paper states: &ldquo;A list containing <em>G</em>, &alpha;(<em>G</em>), &thetasym;(<em>G</em>), and &alpha;*(<em>G</em>) for all graphs with less than 11 vertices for which &alpha;(<em>G</em>) &lt; &thetasym;(<em>G</em>) is provided in [35]&rdquo;, reference [35] being <code>http://www.ii.uib.no/~larsed/quantum_graphs/</code>.</p>\n\n<p><strong>Contents, quoted verbatim from the source page</strong> (<a href=\"https://codetables.de/larsed/quantum_graphs/\">https://codetables.de/larsed/quantum_graphs/</a>, accessed 2026-09-07):</p>\n\n<blockquote>\n<p>Database of Quantum Graphs</p>\n<p>Data format (columns):</p>\n<ul>\n<li>id#</li>\n<li>nauty-string</li>\n<li>&alpha;</li>\n<li>&thetasym;</li>\n<li>&alpha;<sup>*</sup></li>\n<li>d</li>\n<li>upper bound for orthogonal rank</li>\n<li>Q=(&thetasym;-&alpha;)/(intersection number)</li>\n<li>S=(&alpha;<sup>*</sup>-&thetasym;)/(intersection number)</li>\n<li>intersection number</li>\n<li>intersection number of the complement graph</li>\n<li>chromatic number of the complement graph</li>\n</ul>\n<table>\n<tbody><tr><td>n</td><td>Download</td><td>Size</td></tr>\n<tr><td>5</td><td>quantum5</td><td>1 graph</td></tr>\n<tr><td>6</td><td>quantum6</td><td>3 graphs</td></tr>\n<tr><td>7</td><td>quantum7</td><td>33 graphs</td></tr>\n<tr><td>8</td><td>quantum8</td><td>498 graphs</td></tr>\n<tr><td>9</td><td>quantum9</td><td>16533 graphs (902KB)</td></tr>\n<tr><td>10</td><td>quantum10.bz2</td><td>975330 graphs (5.1MB compressed)</td></tr>\n</tbody></table>\n</blockquote>\n\n<p><strong>Files.</strong> The six data files are deposited exactly as served &mdash; original names, original bytes, no recompression and no reformatting. <code>quantum10.bz2</code> is bzip2-compressed at the source and is left compressed.</p>\n\n<p><strong>Origin.</strong> The database was originally published at <code>http://www.ii.uib.no/~larsed/quantum_graphs/</code>, the address cited in the 2012 paper. That address no longer serves the data. The files in this record were downloaded on 2026-09-07 from the database's current location, <a href=\"https://codetables.de/larsed/quantum_graphs/\">https://codetables.de/larsed/quantum_graphs/</a>.</p>\n\n<p><strong>Basis for this deposit.</strong> Deposited with the consent of Lars Eirik Danielsen, given by email on 2026-09-01. On 2026-09-07 he further chose the CC BY 4.0 licence for the record and asked that it carry the authors of the 2012 paper, in the order in which they appear there. The depositor is not an author of the data and claims no rights in it; he appears as a contributor with the role Data curator, for the deposit itself and nothing more.</p>",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Amselem, Elias",
+      "affiliation": "Department of Physics, Stockholm University, S-10691 Stockholm, Sweden"
+    },
+    {
+      "name": "Danielsen, Lars Eirik",
+      "affiliation": "Department of Informatics, University of Bergen, P.O. Box 7803, Bergen N-5020, Norway",
+      "orcid": "0000-0002-5141-0531"
+    },
+    {
+      "name": "López-Tarrida, Antonio J.",
+      "affiliation": "Departamento de Física Aplicada II, Universidad de Sevilla, E-41012 Sevilla, Spain",
+      "orcid": "0000-0002-3782-6290"
+    },
+    {
+      "name": "Portillo, José R.",
+      "affiliation": "Departamento de Matemática Aplicada I, Universidad de Sevilla, E-41012 Sevilla, Spain",
+      "orcid": "0000-0002-0940-068X"
+    },
+    {
+      "name": "Bourennane, Mohamed",
+      "affiliation": "Department of Physics, Stockholm University, S-10691 Stockholm, Sweden"
+    },
+    {
+      "name": "Cabello, Adán",
+      "affiliation": "Departamento de Física Aplicada II, Universidad de Sevilla, E-41012 Sevilla, Spain; Department of Physics, Stockholm University, S-10691 Stockholm, Sweden",
+      "orcid": "0000-0002-4631-457X"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Oktiabrev, Artem",
+      "affiliation": null,
+      "type": "DataCurator",
+      "orcid": "0009-0003-3626-2002"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1103/PhysRevLett.108.200405",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22031808",
+      "relation": "isReferencedBy",
+      "scheme": "doi"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "imprint_publisher": "Zenodo",
+  "upload_type": "dataset",
+  "prereserve_doi": {
+    "doi": "10.5281/zenodo.22644982",
+    "recid": 22644982
+  }
+}

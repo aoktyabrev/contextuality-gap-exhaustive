@@ -1,0 +1,114 @@
+To: larsed@gmail.com
+In thread: Re: Archived copy of the quantum graphs database (ii.uib.no/~larsed/quantum_graphs)?
+
+Dear Lars Eirik,
+
+Thank you for the four answers — I have followed all four.
+
+The record exists as a Zenodo draft. It is not published, and I would rather you saw
+it before it is. Zenodo drafts are not readable by anyone except the depositor: I
+made a secret view link to send you and it still redirects to a login page, so I have
+put the whole record below instead of a URL.
+
+FILES — six, downloaded from codetables.de on 2026-09-07, deposited exactly as
+served: original names, original bytes, nothing recompressed or reformatted.
+
+    quantum5, quantum6, quantum7, quantum8, quantum9, quantum10.bz2
+
+Each is byte-identical to what I downloaded on 2026-08-27; I checked the SHA-256 of
+all six before uploading, and Zenodo's own MD5 of each stored file afterwards.
+
+METADATA
+
+    Title              Database of Quantum Graphs   (the title of your page)
+    Type               Dataset
+    Publication date   2012
+    Licence            CC BY 4.0
+    Related            Is supplement to  10.1103/PhysRevLett.108.200405
+                       Is referenced by  10.5281/zenodo.22031808
+    Contributor        Artem Oktiabrev, role "Data curator",
+                       ORCID 0009-0003-3626-2002 — not an author of the record
+
+AUTHORS, in the order of the 2012 paper, with the affiliations printed there:
+
+    1. Elias Amselem
+       Department of Physics, Stockholm University, S-10691 Stockholm, Sweden
+    2. Lars Eirik Danielsen
+       Department of Informatics, University of Bergen, P.O. Box 7803,
+       Bergen N-5020, Norway
+    3. Antonio J. López-Tarrida            ORCID 0000-0002-3782-6290
+       Departamento de Física Aplicada II, Universidad de Sevilla,
+       E-41012 Sevilla, Spain
+    4. José R. Portillo                    ORCID 0000-0002-0940-068X
+       Departamento de Matemática Aplicada I, Universidad de Sevilla,
+       E-41012 Sevilla, Spain
+    5. Mohamed Bourennane
+       Department of Physics, Stockholm University, S-10691 Stockholm, Sweden
+    6. Adán Cabello                        ORCID 0000-0002-4631-457X
+       Departamento de Física Aplicada II, Universidad de Sevilla,
+       E-41012 Sevilla, Spain; Department of Physics, Stockholm University,
+       S-10691 Stockholm, Sweden
+
+Those three ORCIDs are on the record because each of those ORCID records itself
+lists the 2012 paper's DOI. I also found plausible ORCID records by name for you,
+for Amselem and for Bourennane — but none of the three lists the paper, so a name
+match is only a name match and I left those fields empty rather than guess.
+
+DESCRIPTION — the record's text in full:
+
+  Archival copy of the Database of Quantum Graphs: tables of graphs G on fewer than
+  11 vertices for which alpha(G) < theta(G), accompanying Amselem, Danielsen,
+  López-Tarrida, Portillo, Bourennane and Cabello, "Experimental Fully Contextual
+  Correlations", Phys. Rev. Lett. 108, 200405 (2012). That paper states: "A list
+  containing G, alpha(G), theta(G), and alpha*(G) for all graphs with less than 11
+  vertices for which alpha(G) < theta(G) is provided in [35]", reference [35] being
+  http://www.ii.uib.no/~larsed/quantum_graphs/.
+
+  Contents, quoted verbatim from the source page
+  (https://codetables.de/larsed/quantum_graphs/, accessed 2026-09-07):
+
+      Database of Quantum Graphs
+      Data format (columns): id# / nauty-string / alpha / theta / alpha* / d /
+      upper bound for orthogonal rank / Q=(theta-alpha)/(intersection number) /
+      S=(alpha*-theta)/(intersection number) / intersection number / intersection
+      number of the complement graph / chromatic number of the complement graph
+      [followed by your table of n, download and size, reproduced as printed]
+
+  Files. The six data files are deposited exactly as served — original names,
+  original bytes, no recompression and no reformatting. quantum10.bz2 is
+  bzip2-compressed at the source and is left compressed.
+
+  Origin. The database was originally published at
+  http://www.ii.uib.no/~larsed/quantum_graphs/, the address cited in the 2012 paper.
+  That address no longer serves the data. The files in this record were downloaded
+  on 2026-09-07 from the database's current location,
+  https://codetables.de/larsed/quantum_graphs/.
+
+  Basis for this deposit. Deposited with the consent of Lars Eirik Danielsen, given
+  by email on 2026-09-01. On 2026-09-07 he further chose the CC BY 4.0 licence for
+  the record and asked that it carry the authors of the 2012 paper, in the order in
+  which they appear there. The depositor is not an author of the data and claims no
+  rights in it; he appears as a contributor with the role Data curator, for the
+  deposit itself and nothing more.
+
+The record says nothing about my own work, and nothing about the eight ten-vertex
+graphs. It is your data and it should read as your data.
+
+TWO QUESTIONS
+
+1. Your ORCID. Is 0000-0002-5141-0531 yours? If it is, I will add it. If it is not,
+   or if you would rather the record did not carry it, the field stays empty.
+
+2. The affiliations. I could not reach the published PRL PDF — the APS site returns
+   403 to me — so those six addresses come from the accepted version, arXiv:1111.3743v3.
+   You are a co-author and will remember them: are they right as printed above? And
+   should the record carry the 2012 addresses, as it does now, or current ones?
+
+Next, unless you tell me otherwise: I will write to your five co-authors, as you
+suggested, showing them the same thing I have shown you, and publish only after that.
+Nothing is public yet and nothing will be until you have seen it in the form it will
+take.
+
+With thanks,
+Artem Oktiabrev
+ORCID 0009-0003-3626-2002

@@ -26,7 +26,7 @@ PDFS = {
     "authors": os.path.join(ROOT, "papers",
                             "Oktiabrev_theta_alpha_gaps_n11_FOR-AUTHORS_draft.pdf"),
     "journal": os.path.join(ROOT, "papers",
-                            "Oktiabrev_theta_alpha_gaps_n11_FOR-EJC_submission.pdf"),
+                            "Oktiabrev_theta_alpha_gaps_n11_FOR-SUBMISSION.pdf"),
 }
 
 

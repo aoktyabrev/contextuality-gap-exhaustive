@@ -1,0 +1,132 @@
+--- /tmp/claude-1000/-home-artem-QUADC5/28a0ec78-55f6-4e9c-9bc1-266d6d53d98e/scratchpad/build_before.py	2026-09-10 04:19:41.252159491 +0000
++++ scripts/build_paper_pdf.py	2026-09-10 04:22:51.356266673 +0000
+@@ -41,6 +41,10 @@
+     s = re.sub(r"[ \t]{2,}", " ", s)
+     s = re.sub(r"\n[ \t]+\n", "\n\n", s)
+     s = re.sub(r"\n{3,}", "\n\n", s)
++    # a stripped span that ended a hard-wrapped line leaves the sentence's punctuation
++    # alone at the head of the NEXT line (a blockquote marker may sit in front of it).
++    # Pull it back onto the previous line; never across a paragraph break.
++    s = re.sub(r"[ \t]*\n(?!\n)(>[ \t]*)?([.,;:])", r"\2", s)
+ 
+     # A span that carried the punctuation of the sentence it closed leaves the NEXT
+     # paragraph opening on a comma or a full stop.  Drop that orphan and restart the
+@@ -92,7 +96,8 @@
+ 
+ def mono(code):
+     """Monospace.  A graph6 code is boxed so it can never break; a path or URL, which
+-    would otherwise run into the margin, is allowed to break after / and . only."""
++    would otherwise run into the margin, is allowed to break after / and . only.  The break is a zero-width penalty
++    (\\allowbreak), never inserted space: the journal forbids manual horizontal spacing."""
+     breakable = ("/" in code or code.count(".") > 1) and len(code) > 16
+     c = code.replace("\\", r"\textbackslash{}")
+     for a, b in [("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"),
+@@ -100,7 +105,7 @@
+                  ("~", r"\textasciitilde{}"), ("^", r"\textasciicircum{}")]:
+         c = c.replace(a, b)
+     if breakable:
+-        c = c.replace("/", "/\\hspace{0pt}").replace(".", ".\\hspace{0pt}")
++        c = c.replace("/", "/\\allowbreak{}").replace(".", ".\\allowbreak{}")
+         return r"\texttt{" + c + "}"
+     return r"\mbox{\texttt{" + c + "}}"
+ 
+@@ -278,13 +283,13 @@
+     # A table longer than a page must break, or it runs off the bottom and over the
+     # folio -- which is what the appendix table did.  longtable repeats the header.
+     if len(body) > 16:
+-        return ["{" + size + r"\setlength{\tabcolsep}{3pt}",
++        return ["{" + size,
+                 r"\begin{longtable}{" + spec + "}",
+                 r"\toprule", hdr, r"\midrule", r"\endfirsthead",
+                 r"\toprule", hdr, r"\midrule", r"\endhead",
+                 r"\bottomrule", r"\endlastfoot"] + rows_tex + [r"\end{longtable}}"]
+ 
+-    o = [r"\begin{center}" + size + r"\setlength{\tabcolsep}{3pt}",
++    o = [r"\begin{center}" + size,
+          r"\begin{tabular}{" + spec + "}", r"\toprule", hdr, r"\midrule"]
+     o += rows_tex
+     o += [r"\bottomrule", r"\end{tabular}", r"\end{center}"]
+@@ -351,7 +356,7 @@
+         if re.match(r"^\s*([-*]|\d+\.)\s+", l):
+             ordered = bool(re.match(r"^\s*\d+\.\s+", l))
+             env = "enumerate" if ordered else "itemize"
+-            out.append(r"\begin{%s}\setlength{\itemsep}{2pt}" % env)
++            out.append(r"\begin{%s}" % env)
+             while i < len(lines):
+                 mm = re.match(r"^\s*(?:[-*]|\d+\.)\s+(.*)$", lines[i])
+                 if not mm:
+@@ -476,24 +481,56 @@
+ 
+ # ---------------------------------------------------------------- 4. driver
+ 
+-PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
+-\usepackage{fontspec}
+-\usepackage{amsmath,amssymb}
+-\usepackage[margin=25mm]{geometry}
+-\usepackage{array,booktabs,longtable}
+-\usepackage[protrusion=true,expansion=false]{microtype}
+-\usepackage[dvipsnames]{xcolor}
+-\usepackage[hidelinks,bookmarks=true]{hyperref}
+-\setmainfont{DejaVu Serif}[Scale=0.92, Ligatures=TeX]
+-\setmonofont{DejaVu Sans Mono}[Scale=0.82]
++# Every macro, package and style setting the document uses lives in ONE file, written
++# next to the .tex and loaded from the preamble.  The journal asks for exactly that, and
++# it is also what makes the submission zip self-contained.
++STYLE_NAME = "paperdefs"
++STYLE = r"""\NeedsTeXFormat{LaTeX2e}
++\ProvidesPackage{paperdefs}[2026/09/10 macros and style for this manuscript]
++
++\RequirePackage{fontspec}
++\RequirePackage{amsmath,amssymb}
++\RequirePackage[margin=25mm]{geometry}
++\RequirePackage{array,booktabs,longtable}
++\RequirePackage[protrusion=true,expansion=false]{microtype}
++\RequirePackage[dvipsnames]{xcolor}
++\RequirePackage[hidelinks,bookmarks=true]{hyperref}
++
++% Fonts: DejaVu covers every glyph this document uses, but it is not part of a minimal
++% TeX installation, so the document must not FAIL without it.  Where it is absent the
++% engine's default (Latin Modern) is used instead.
++\IfFontExistsTF{DejaVu Serif}
++  {\setmainfont{DejaVu Serif}[Scale=0.92, Ligatures=TeX]}{}
++\IfFontExistsTF{DejaVu Sans Mono}
++  {\setmonofont{DejaVu Sans Mono}[Scale=0.82]}{}
++
++% The one environment the document defines: an indented block for quoted material.
+ \newenvironment{quotesec}
+   {\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.2em}%
+    \setlength{\topsep}{4pt}}\item[]\small}
+   {\end{list}}
++
++% Paragraph and list style, set once here rather than by hand anywhere in the body.
++% Done with plain LaTeX rather than enumitem so that the source needs nothing beyond a
++% base installation: the journal has to be able to compile the zip as it stands.
++\makeatletter
++\def\@listi{\leftmargin\leftmargini
++  \parsep 0\p@ \@plus 1\p@ \@minus \p@
++  \topsep 4\p@ \@plus 2\p@ \@minus \p@
++  \itemsep 2\p@ \@plus \p@ \@minus \p@}
++\let\@listI\@listi
++\@listi
++\makeatother
+ \setlength{\parindent}{0pt}
+ \setlength{\parskip}{5pt plus 1pt}
++\setlength{\tabcolsep}{3pt}
+ \sloppy
+ \hyphenpenalty=1000
++\endinput
++"""
++
++PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
++\usepackage{paperdefs}
+ \title{@TITLE@}
+ \author{@AUTHOR@}
+ \date{@DATE@}
+@@ -537,6 +574,7 @@
+     stem = os.path.splitext(os.path.basename(out_pdf))[0]
+     texf = os.path.join(work, stem + ".tex")
+     open(texf, "w", encoding="utf-8").write(tex)
++    open(os.path.join(work, STYLE_NAME + ".sty"), "w", encoding="utf-8").write(STYLE)
+ 
+     for _ in range(3):                      # 3 passes: refs and bookmarks settle
+         r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error",

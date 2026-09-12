@@ -1,0 +1,23 @@
+--- 159-word abstract (brief of 2026-09-10)
++++ 149-word abstract (IFA line 102, 2026-09-11)
+@@ -1,11 +1,10 @@
+ The Lovász theta function and the independence number satisfy α(G) ≤ ϑ(G). We determine
+-the largest gap Δ(G) = ϑ(G) − α(G) on n vertices for every n ≤ 11, enumerating all connected
+-graphs — 1 006 700 565 at the last size — and computing Δ for each **[measured]**. For each
+-maximizer we establish ϑ by an exact certificate, not by numerical fit **[proved]**. **The
+-value of a named graph is proved; its maximality over a billion graphs is not.** We prove
+-that ϑ of the eight-vertex maximizer is a root of x⁴ − x³ + 23x² − 155x + 158 with Galois
+-group S₄, and that ϑ of the eleven-vertex maximizer lies in a rational interval of width
+-4.4·10⁻¹¹, separated from the runner-up **[proved]**. We refute our own conjecture on
+-inheritance between independence-number layers; the refutation is a disjunction and not one
+-certified counterexample, because twelve vertices were never enumerated. Every stage was
+-preregistered and sealed before its data existed.
++the largest gap Δ(G) = ϑ(G) − α(G) on n vertices for every n ≤ 11, computing Δ for all
++1 006 700 565 connected graphs at the last size **[measured]**. For each maximizer we
++establish ϑ by an exact certificate, not by numerical fit **[proved]**. **The value of a
++named graph is proved; its maximality over a billion graphs is not.** We prove that ϑ of the
++eight-vertex maximizer is a root of x⁴ − x³ + 23x² − 155x + 158 with Galois group S₄, and
++that ϑ of the eleven-vertex maximizer lies in a rational interval of width 4.4·10⁻¹¹,
++separated from the runner-up **[proved]**. We refute our own conjecture on inheritance
++between independence-number layers; the refutation is a disjunction, since twelve vertices
++were never enumerated. Every stage was preregistered and sealed before its data existed.

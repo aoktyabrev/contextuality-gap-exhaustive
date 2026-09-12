@@ -1,0 +1,11 @@
+--- 143-word abstract (2026-09-10, first pass)
++++ 159-word abstract (2026-09-10, final)
+@@ -6,5 +6,6 @@
+ that ϑ of the eight-vertex maximizer is a root of x⁴ − x³ + 23x² − 155x + 158 with Galois
+ group S₄, and that ϑ of the eleven-vertex maximizer lies in a rational interval of width
+ 4.4·10⁻¹¹, separated from the runner-up **[proved]**. We refute our own conjecture on
+-inheritance between independence-number layers. Every stage was preregistered and sealed
+-before its data existed.
++inheritance between independence-number layers; the refutation is a disjunction and not one
++certified counterexample, because twelve vertices were never enumerated. Every stage was
++preregistered and sealed before its data existed.

@@ -1255,3 +1255,178 @@ nauty в этой работе — инструмент перечисления
 
 Файл под `sources/probe_*` и потому в `.gitignore` (строка 29); он не перераспространяется,
 и несущие поля позиции целиком покрыты §S19.1, которая в репозитории лежит.
+
+## S20 — архивная запись базы квантовых графов на Zenodo (заведена при депонировании, 2026-09-09)
+
+База, найденная в §S14, до 2026-09-09 существовала одним файловым каталогом на одном
+сервере, без лицензии и без постоянного идентификатора; §S15.4 поэтому запретил её
+перераспространение и оставил в репозитории только контрольные суммы. 2026-09-09 файлы
+депонированы на Zenodo — с согласия Л. Э. Даниэльсена, под выбранной им лицензией
+CC BY 4.0, байт в байт, депозитор указан контрибутором в роли Data curator и автором данных
+не является. Позиция заводится по правилу 0: сначала выгрузка, потом пункт здесь, потом
+строка в списке литературы.
+
+`sources/zenodo_22644982.json` — `GET https://zenodo.org/api/records/22644982`,
+обращение **2026-09-09**, HTTP 200. Поля из самой записи:
+
+> `"doi": "10.5281/zenodo.22644982"`, `"title": "Database of Quantum Graphs"`,
+> `"publication_date": "2012"`, `"license": {"id": "cc-by-4.0"}`,
+> `"created": "2026-09-09T13:54:59.148100+00:00"`.
+
+Авторы записи — шестеро авторов статьи PRL 108, 200405 (2012) в порядке статьи:
+Amselem, Elias; Danielsen, Lars Eirik; López-Tarrida, Antonio J.; Portillo, José R.;
+Bourennane, Mohamed; Cabello, Adán. Порядок задан не нами: письмо Даниэльсена
+2026-09-07 12:41 UTC — «Use the authors of the 2012 paper, in the same order as in the
+paper». Лицензию выбрал он же тем же письмом — «CC BY 4.0 is fine for me».
+
+ORCID проставлены только там, где подтверждение однозначно: три — потому что сами записи
+ORCID заявляют DOI статьи; Даниэльсена (`0000-0002-5141-0531`) — потому что он подтвердил
+его письмом 2026-09-09 07:53 UTC («Yes ORCID 0000-0002-5141-0531 is mine»). У Amselem и
+Bourennane поля **пустые**: кандидаты по совпадению имени есть, подтверждений нет.
+
+**Что это меняет и чего не меняет.** Файлы в записи побайтово те же, что проверялись в
+§S14: шесть файлов скачаны обратно уже с опубликованной записи и сверены с
+`sources/quantum_graphs.sha256` — шесть `OK`, код возврата 0. Запрет §S15.4 на
+перераспространение **остаётся в силе для этого репозитория**: страница-источник
+`codetables.de` по-прежнему без правового заявления, и раннеры по-прежнему скачивают
+файлы оттуда и сверяют их с суммами. Появилось другое — у базы теперь есть citable-копия с
+лицензией, и цитируется она DOI, а не URL.
+
+Отчёты: `ZENODO_QUANTUM_GRAPHS_DEPOSIT_2026-09-07.md`,
+`ZENODO_QUANTUM_GRAPHS_PUBLISHED_2026-09-09.md`.
+
+## S21 — Instructions for Authors журнала Experimental Mathematics (заведено при подготовке подачи)
+
+Страница закрыта проверкой Cloudflare (`HTTP/2 403`, `cf-mitigated: challenge`, тело
+«Just a moment...» — выгрузка ответа в `sources/tandf_2026-09-09/uexm20_instructions_403_cloudflare.html`),
+и ни одного успешного снимка её нет в Wayback. Текст **открыт браузером автором** и положен
+в дерево.
+
+`sources/uexm20_instructions_2026-09-09.txt` — 157 строк, 20 490 байт,
+SHA-256 `1ab69af94cfa1edcc42143b6e39e30e873cff155610ad706bda18d98db360369`,
+адрес `https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=uexm20`,
+обращение **2026-09-09**.
+
+**Самодатировка документа — строка 157: `Updated 11-11-2021`.** Это существенно для чтения
+всего остального: часть формулировок ниже — общий шаблон T&F пятилетней давности, а не
+решение редакции о данной статье (яснее всего в строке 51, предписывающей «materials and
+methods, results, discussion» математическому журналу).
+
+### S21.1 — тип статьи, язык, рецензирование
+
+Строка 33:
+
+> Experimental Mathematics accepts the following types of article: research articles.
+
+Строка 31:
+
+> Please note that this journal only publishes manuscripts in English.
+
+Строка 47:
+
+> Once your paper has been assessed for suitability by the editor, it will then be
+> **single blind** peer reviewed by independent, anonymous expert referees. If you have
+> shared an earlier version of your Author's Original Manuscript on a preprint server,
+> please be aware that anonymity cannot be guaranteed.
+
+Отсюда: анонимная версия рукописи не требуется.
+
+### S21.2 — порядок разделов
+
+Строка 51:
+
+> Your paper should be compiled in the following order: title page; abstract; keywords;
+> main text introduction, materials and methods, results, discussion; acknowledgments;
+> **declaration of interest statement**; references; appendices (as appropriate);
+> **table(s) with caption(s) (on individual pages)**; figures; figure captions (as a list).
+
+### S21.3 — объём, написание, кавычки, формат
+
+Строка 54:
+
+> Please include a word count for your paper. There are no word limits for papers in this
+> journal.
+
+Строка 68:
+
+> Please use American spelling style consistently throughout your manuscript.
+
+Строка 70:
+
+> Please use double quotation marks, except where “a quotation is ‘within’ a quotation”.
+> Please note that long quotations should be indented without quotation marks.
+
+Строка 73:
+
+> Papers must be submitted in LaTeX format.
+
+Строка 102 (в разделе Checklist):
+
+> Should contain an unstructured abstract of **150 words**.
+
+### S21.4 — требования к исходнику LaTeX (раздел After Acceptance, строки 78–89)
+
+> 78: Please be sure to use LaTex article style.
+> 79: DO NOT hard code any elements that are handled automatically by Tex such as theorems,
+>     lemmas, figures, tables, references, etc.
+> 81: Be sure to include any auxiliary files necessary for running the paper (style files,
+>     even if you consider them standard; nonstandard macro packages; .bib or .bbl files if
+>     using bibtex; .eps figures; and so on).
+> 82: Be as consistent as possible in using your own macros. Put them into a file that is
+>     input at the top the document, after all style files. Do not embed any new definitions
+>     in your text. Avoid redefining existing LaTeX commands.
+> 84: Don't use two-column format.
+> 85: Avoid using explicit vertical spacing commands such as vskip, medskip, bigbreak.
+> 86: Likewise, avoid using explicit horizontal spacing commands.
+> 87: DO NOT, under any circumstances, insert forced line breaks or page breaks in your
+>     document.
+
+Строка 76 задаёт вес этим пунктам:
+
+> If any of these instructions are not followed, we will return the paper to you.
+
+### S21.5 — что требуется в Checklist
+
+> 100: All authors of a manuscript should include their full name and affiliation on the
+>      cover page of the manuscript. … One author will need to be identified as the
+>      corresponding author, with their email address normally displayed in the article PDF.
+> 101: CRediT Roles. This journal supports the use of CRediT … Submitting authors should be
+>      prepared to submit CRediT roles for themselves and their co-authors (where applicable)
+>      as part of the submission process.
+> 105: If no funding was obtained for the reported work, please declare that no funding was
+>      obtained.
+> 106: If there are no relevant competing interests to declare please state this within the
+>      article, for example: The authors report there are no competing interests to declare.
+> 107: Declaration of generative AI use. Please include a statement disclosing whether and
+>      how generative AI has been used in the research and manuscript preparation process.
+> 108: Data availability statement. … Where applicable, this should include the hyperlink,
+>      DOI or other persistent identifier associated with the data set(s).
+> 113: Tables. Tables should present new information rather than duplicating what is in the
+>      text. Readers should be able to interpret the table without reference to the text.
+
+### S21.6 — подача
+
+Строка 120:
+
+> This journal uses **ScholarOne Manuscripts** to manage the peer-review process.
+
+Строка 122:
+
+> If you are submitting in LaTeX, please convert the files to PDF beforehand. The PDF should
+> be uploaded as the “Manuscript - with author details”/”Manuscript - anonymous” file. You
+> will also need to upload your LaTeX source files, which should be uploaded as a single zip
+> file alongside your submission and marked as “LaTeX Source Files”.
+
+Строка 129:
+
+> This journal applies the Taylor & Francis **Basic** Data Sharing Policy.
+
+Строка 140:
+
+> There are no submission fees, publication fees or page charges for this journal.
+
+**Отменяет** утверждение о системе подачи, взятое из архивного снимка страницы журнала от
+2026-05-03 («submission is online via the Submission Portal»,
+`sources/tandf_2026-09-09/uexm20_about_this_journal_wayback_20260503.txt`, строки 97–98).
+Права IFA: **ScholarOne**. Снимок 2024-10-07 того же адреса говорил то же, что IFA, — то
+есть более свежий снимок был дальше от истины, чем более старый.

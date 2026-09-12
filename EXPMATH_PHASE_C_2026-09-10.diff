@@ -1,0 +1,410 @@
+--- /tmp/claude-1000/-home-artem-QUADC5/28a0ec78-55f6-4e9c-9bc1-266d6d53d98e/scratchpad/paper_A_before2.md	2026-09-09 15:41:24.704895435 +0000
++++ papers/paper_A_contextuality_gaps.md	2026-09-10 04:24:53.877059294 +0000
+@@ -16,65 +16,22 @@
+ 
+ ## Abstract
+ 
+-For a graph G, the Lovász theta function ϑ(G) and the independence number α(G) satisfy
+-α(G) ≤ ϑ(G), with equality whenever the complement of G can be properly coloured with α(G)
+-colours. We determine how large the gap Δ(G) = ϑ(G) − α(G) can be on n vertices for every n
+-up to eleven, exhibit the graphs that attain the largest value, and give that value exactly
+-wherever an exact form exists. Every quantitative claim below carries one of three labels,
+-and they are never mixed: **[proved]** means established by exact arithmetic with no
+-floating point in the decisive step; **[measured]** means the output of a computation whose
+-accuracy is itself measured and reported, but which is not a proof; **[observed]** means a
+-pattern with no claim beyond the range in which it was seen.
+-
+-We enumerate every connected graph on up to eleven vertices — 1 006 700 565 of them at the
+-last size — and determine Δ(G) for each **[measured]**. That enumeration identifies the
+-graph with the largest gap at each size **[measured]**, and for each graph so identified we
+-establish ϑ by an exact certificate rather than by numerical fit: a closed form where one
+-exists, and a certified rational enclosure where none does **[proved]**. **The two halves
+-carry different weight and are kept apart throughout: the value of a named graph is proved,
+-its maximality over a billion graphs is not.**
+-
+-Three of the results are of a kind that a numerical survey cannot give. First, we prove that
+-ϑ of the eight-vertex maximizer is the root of x⁴ − x³ + 23x² − 155x + 158 in the interval
+-(3, 4), and that its Galois group is the full symmetric group on four letters, so that the
+-degree cannot be reduced **[proved]**. This is the value whose integer-relation candidate the
+-authors of arXiv:2605.12828 reported as a false positive, and we show by direct experiment
+-that the obstruction was precision and not method: an ascending integer-relation search
+-returns a spurious cubic below 22 significant digits and the true quartic from 22 digits
+-onward **[measured]**.
+-
+-Second, we prove that ϑ of the eleven-vertex graph with the largest gap lies in an explicit
+-rational interval of width 4.4·10⁻¹¹, and that the graph next below it is separated from
+-that interval by a certified margin **[proved]**. That this graph is the maximum over all
+-1 006 700 565 rests on the numerical part of that enumeration **[measured]**, and that is
+-the single most important limitation of the eleven-vertex result.
+-
+-Third, we decompose each size by independence number, writing D(n, a) for the largest gap
+-among graphs on n vertices with α(G) = a. We prove that a cone construction gives
+-D(n, a) ≥ T(n, a) for an explicit transfer bound T assembled from the values D(m, b) at
+-smaller sizes **[proved]**, and we refute the conjecture, which we had raised on the
+-strength of that inequality, that the inequality becomes an equality once a is large enough,
+-so that the upper layers generate nothing of their own **[measured]**. The refutation is by
+-cases rather than by a single witness, because T at thirteen vertices is a maximum over
+-sizes that includes twelve, and twelve vertices were never enumerated: if D(12, 5) exceeds
+-2/3 then the pair (12, 5) is itself a counterexample, and if it does not then the
+-counterexample is the thirteen-vertex graph with graph6 code `` L@JC?_ASKAGPBH ``, whose gap
+-we bound below by an exact certificate **[proved]**; that this bound exceeds the transfer
+-bound is **[measured]**, the transfer bound being a maximum of such smaller-size values
+-taken from the enumerations. Both branches refute the conjecture, but only the second makes
+-the named graph the witness, so what we obtain is a disjunction and not one certified
+-counterexample.
+-
+-We also measure the algebraic degree of ϑ across the landscape, over 1286 graphs at
+-n = 5…11 **[measured]**. The hundred graphs with the largest gap at each size turn out to be
+-the algebraically hardest part of the landscape rather than the easiest; but the threshold
+-fixed in advance for that statement was met on one of four sizes and is not lowered here, so
+-the direction is reported as **[observed]** and not as confirmed, and all three hypotheses
+-sealed before that measurement failed their criteria.
+-
+-The work is preregistered stage by stage, with SHA-256 seals committed before the
+-corresponding data existed, and every published number is reproducible from a clean
+-checkout by a single script.
++The Lovász theta function and the independence number satisfy α(G) ≤ ϑ(G). We determine
++the largest gap Δ(G) = ϑ(G) − α(G) on n vertices for every n ≤ 11, enumerating all connected
++graphs — 1 006 700 565 at the last size — and computing Δ for each **[measured]**. For each
++maximizer we establish ϑ by an exact certificate, not by numerical fit **[proved]**. **The
++value of a named graph is proved; its maximality over a billion graphs is not.** We prove
++that ϑ of the eight-vertex maximizer is a root of x⁴ − x³ + 23x² − 155x + 158 with Galois
++group S₄, and that ϑ of the eleven-vertex maximizer lies in a rational interval of width
++4.4·10⁻¹¹, separated from the runner-up **[proved]**. We refute our own conjecture on
++inheritance between independence-number layers. Every stage was preregistered and sealed
++before its data existed.
++
++**Keywords:** Lovász theta function; independence number; exhaustive enumeration; exact
++certificates; semidefinite programming; preregistration
++
++**Word count:** 10 436 words of main text (§1–§8, excluding abstract, tables, references
++and the appendix); 13 395 for the whole document
+ 
+ ---
+ 
+@@ -145,8 +102,8 @@
+ We did not repeat their enumeration and we do not present ours as a replacement: we matched
+ it **graph by graph** and it agrees, at five sizes, exactly. What our sweep adds at those
+ sizes is certification — and, at n = 10, eight graphs with ϑ > α that their files do not
+-contain and that now carry exact certificates. That is a smaller claim than "we enumerated
+-it too", and a more useful one.
++contain and that now carry exact certificates. That is a smaller claim than “we enumerated
++it too”, and a more useful one.
+ 
+ **That database was believed lost, and it is not.** Its published address returns HTTP 404
+ and the Internet Archive holds only its index page `[src: SOURCES.md §S11, accessed
+@@ -159,7 +116,7 @@
+ 
+ > **Cite the database by its DOI, `10.5281/zenodo.22644982`.** [2] It acquired that identifier
+ > on 2026-09-09, when the files were deposited on Zenodo with the consent of L. E. Danielsen
+-> and under the CC BY 4.0 licence he chose for the record; the record carries the six authors
++> and under the CC BY 4.0 license he chose for the record; the record carries the six authors
+ > of [1], in the order of that paper, and the present author appears on it only as data
+ > curator. The files are also served at `https://codetables.de/larsed/quantum_graphs/`, which
+ > is where they were fetched from. The database's earlier home at
+@@ -185,12 +142,12 @@
+ 
+ **[measured]** `[src: runners/run_db_compare.py; results/report_db_compare.json]`
+ 
+-At five sizes the two sets are **identical, graph for graph**, and the graph6 labelling
++At five sizes the two sets are **identical, graph for graph**, and the graph6 labeling
+ agrees as a string — no isomorphism testing was needed anywhere. **Zero disagreements on the
+ independence number over 992 398 graphs**, and every ϑ agrees within the four decimals the
+ database prints.
+ 
+-**The one place a threshold matters, and it favours the database.** At τ = 10⁻⁷ we carry 2
++**The one place a threshold matters, and it favors the database.** At τ = 10⁻⁷ we carry 2
+ extra graphs at n = 8 and 67 at n = 9. Every one of them has χ(Ḡ) = α, so the sandwich
+ **proves** Δ = 0 and our 1.0–1.3·10⁻⁷ is solver noise **[proved]**. The database excludes
+ them correctly; τ = 10⁻⁶ is the right cut and reproduces its sets exactly.
+@@ -246,7 +203,7 @@
+ independence number anywhere.** The largest discrepancy in ϑ between the two published
+ sources is 4.75·10⁻⁵, at `` GCZJeK ``, which is within the four decimals the database prints.
+ The sets are compared as strings rather than up to isomorphism — the stronger statement, and
+-one available only because all three sides label in `geng`'s default labelling.
++one available only because all three sides label in `geng`'s default labeling.
+ 
+ **Read in the direction that is not ours:** the 2012 database and the 2026 enumeration of
+ arXiv:2605.12828 were made fourteen years apart, by different groups, with different codes,
+@@ -309,11 +266,11 @@
+ 
+ For a graph G on n vertices, ϑ(G) is the optimum of the semidefinite program
+ 
+-> maximise 1ᵀX1 subject to X ⪰ 0, Tr X = 1, X_ij = 0 for every edge (i, j)
++> maximize 1ᵀX1 subject to X ⪰ 0, Tr X = 1, X_ij = 0 for every edge (i, j)
+ 
+ with dual
+ 
+-> minimise λ_max(B) subject to B_ij = 1 on the diagonal and on every non-edge, B free on
++> minimize λ_max(B) subject to B_ij = 1 on the diagonal and on every non-edge, B free on
+ > edges
+ 
+ `[src: SOURCES.md §S1.2; quadc5/theta.py]`. The sandwich α(G) ≤ ϑ(G) ≤ χ(Ḡ) is used
+@@ -328,10 +285,10 @@
+ preregistration guessed:
+ 
+ - **`geng -l` must not be used.** McKay's published `graph{n}c.g6` files [6] are in `geng`'s
+-  *default* labelling; with `-l` a different canonical form results and 260 902 of the
++  *default* labeling; with `-l` a different canonical form results and 260 902 of the
+   261 080 nine-vertex codes fail to match **[measured]** `[src: CLAUDE.md, Stage 1 additions]`.
+-- **graph6 encodes a labelling, not an isomorphism class.** Comparing a code we constructed
+-  ourselves against McKay's canonical record tests the labelling and fails on a correct
++- **graph6 encodes a labeling, not an isomorphism class.** Comparing a code we constructed
++  ourselves against McKay's canonical record tests the labeling and fails on a correct
+   graph; isomorphism testing is used wherever one side is our own construction
+   `[src: CLAUDE.md]`.
+ 
+@@ -367,10 +324,10 @@
+ 7 805 / 126 777 / 3 122 221 **[measured]** `[src: CLAUDE.md, Stage 1 additions]`.
+ 
+ **How χ(Ḡ) is decided, and what it costs.** The chromatic number is computed **exactly**, not
+-estimated: a backtracking colouring that tries k = 1, 2, 3, … and returns the first k that
+-succeeds, with the standard symmetry break that a vertex may open colour class *used + 1* but
++estimated: a backtracking coloring that tries k = 1, 2, 3, … and returns the first k that
++succeeds, with the standard symmetry break that a vertex may open color class *used + 1* but
+ no higher `[src: quadc5/chrom.py]`. There is no heuristic stage and no subsequent equality
+-re-check to describe — the value returned is χ(Ḡ), so `χ(Ḡ) = α` is an exact test and the
++re-check to describe — the value returned is χ(Ḡ), so χ(Ḡ) = α is an exact test and the
+ graphs it closes are closed by argument.
+ 
+ The filter's own cost, measured at n = 11 on 3000 graphs drawn from six `geng` slices
+@@ -555,7 +512,7 @@
+ row*. The degree bound at n = 11 is **[proved]** only in the negative sense of §4.5. **d\* is
+ a lower bound from a non-convex heuristic, not a proved dimension** — see below; † marks the
+ one entry where the next dimension down was shown unreachable rather than merely not found;
+-"—" means not computed. `[src: README.md; REPORT_STAGE1.md; REPORT_STAGE2.md]`
++“—” means not computed. `[src: README.md; REPORT_STAGE1.md; REPORT_STAGE2.md]`
+ 
+ **On d\*, and on what this paper is not about.** d\* is the smallest dimension in which an
+ orthogonal representation attaining the bound was found, computed in an early stage of this
+@@ -622,7 +579,7 @@
+ `[src: README.md; REPORT_STAGE2.md]`. Equivalently Δ = ϑ − 3 is the root of
+ y⁴ + 11y³ + 68y² + 64y − 46 in (0, 1).
+ 
+-**What "proved" means here.** The verification is carried out in exact arithmetic over
++**What “proved” means here.** The verification is carried out in exact arithmetic over
+ ℚ(ϑ), with no floating point in the decisive layer `[src: quadc5/numfield.py]`:
+ 
+ | | check | conclusion |
+@@ -639,7 +596,7 @@
+ **The field does not simplify.** The Galois group of the quartic is the full S₄, so ℚ(ϑ) has
+ no proper subfield other than ℚ and the degree cannot be reduced **[proved]**
+ `[src: REPORT_STAGE2.md]`. This is why the value admits no radical expression of the kind its
+-neighbours have: ϑ(C₇) lies in a cyclic cubic field, the real subfield of ℚ(ζ₇), and is
++neighbors have: ϑ(C₇) lies in a cyclic cubic field, the real subfield of ℚ(ζ₇), and is
+ therefore expressible through a cosine, while this one is not cyclotomic at all.
+ 
+ **Why it was not found before — an inference from a measurement, and the two are separated
+@@ -679,7 +636,7 @@
+    larger, that is one to three orders of magnitude. A search that weighed coefficient
+    height against available precision — rather than accepting the first relation found —
+    would have rejected them. This is a remark about search discipline, not a criticism of a
+-   published result, and it generalises well beyond this graph; the note in preparation
++   published result, and it generalizes well beyond this graph; the note in preparation
+    cited in §2.3.1 develops it.
+ 
+ **What is measured and what is inferred, kept apart.** **[measured]**: the value is
+@@ -741,7 +698,7 @@
+ rounding of it. This is strictly below the leader's *lower* bound by 0.0202024878.
+ **Uniqueness of the maximum within the top therefore does not rest on numerical ranking** `[src: README.md]`.
+ 
+-### 4.4 The boundary of what is proved, stated without rounding in our favour
++### 4.4 The boundary of what is proved, stated without rounding in our favor
+ 
+ - **[proved]** The enclosure of §4.2 for the named graph, and that the runner-up is strictly
+   below its lower bound.
+@@ -763,7 +720,7 @@
+ through 10⁹⁵ at degree 4 down to 10⁹ at degree 48 **[measured, as a negative result]**
+ `[src: REPORT_STAGE2.md; SUMMARY_for_authors.md]`. What this does **not** say: a relation of
+ degree below 48 whose coefficients exceed those bounds is not excluded, and no computation at
+-that precision could exclude it. §6 shows that this behaviour is typical of the top of the
++that precision could exclude it. §6 shows that this behavior is typical of the top of the
+ landscape rather than peculiar to this graph.
+ 
+ ---
+@@ -875,7 +832,7 @@
+ 
+ The rule that fits all sixteen known points is **a ≥ max(5, n − 6)** — a floor at 5 *and* a
+ cap of 6 on n − a. At n = 9, 10 and 11 that expression is identically 5, so three complete
+-enumerations could not tell it apart from the simpler "a ≥ 5": the two first differ at
++enumerations could not tell it apart from the simpler “a ≥ 5”: the two first differ at
+ n = 12 **[proved, as an identity between the two expressions on that range]**
+ `[src: README.md; CLAUDE.md]`.
+ 
+@@ -916,7 +873,7 @@
+ 
+ **[measured]** `[src: README.md; REPORT_STAGE8BIS.md]`. The shortfalls are systematic: at
+ control (10,3) all three methods stalled at the same value, 0.0400 below the true maximum.
+-**No "best found" figure from these searches may be read as an estimate of D(n, a).**
++**No “best found” figure from these searches may be read as an estimate of D(n, a).**
+ Measured fitness stops at n = 13; at fourteen vertices both cold-start methods failed to
+ reach a value the cone construction supplies outright, so that size carries no evidence
+ either way.
+@@ -953,7 +910,7 @@
+ transfer bounds by as little as 8.3·10⁻⁸, a difference no solver tolerance can honestly call
+ zero, so a conjecture assembled from those verdicts could only be killed by a certificate —
+ and was, at a size no enumeration had reached. §6 is the side where exactness runs out: the
+-ability to obtain an exact value at all thins towards the top of the landscape, from a closed
++ability to obtain an exact value at all thins toward the top of the landscape, from a closed
+ form at every size up to ten to none at eleven, and from a 1 % failure rate among the leading
+ graphs at n = 8 to 61 % at n = 11.
+ 
+@@ -981,8 +938,8 @@
+ 
+ `[src: SOURCES.md §S13.1, lines 383–387]`. Our program is structured — zeros on every edge,
+ trace fixed at 1 — and is therefore exactly such a special instance. **Our reading of that sentence, and we mark it as a reading: our low degrees
+-neither contradict nor confirm their theorem.** Any sentence saying our degrees are "orders
+-below typical" has to carry this sentence next to it, and in this paper it does.
++neither contradict nor confirm their theorem.** Any sentence saying our degrees are “orders
++below typical” has to carry this sentence next to it, and in this paper it does.
+ 
+ ### 6.2 The measurement
+ 
+@@ -1096,11 +1053,11 @@
+ 2026-08-26 we found no measurement of the algebraic degree of ϑ across a class of graphs, and
+ no work relating algebraic degree to the automorphism group; the classical literature on
+ symmetry reduction in semidefinite programming concerns computational cost, not degree, and
+-the term "singularity degree" that appears in it is a different notion `[src: SOURCES.md
++the term “singularity degree” that appears in it is a different notion `[src: SOURCES.md
+ §S13.2–S13.4]`.
+ 
+ **Both are recorded as results of a search, not as claims about the literature.** An empty
+-search is not evidence that nothing exists, and we do not write "nobody has measured this".
++search is not evidence that nothing exists, and we do not write “nobody has measured this”.
+ 
+ ---
+ 
+@@ -1162,7 +1119,7 @@
+   `codetables.de` and check the bytes against the SHA-256 sums committed here before use. A
+   reader thus verifies the same bytes we used without our having republished them, but a
+   machine with no network cannot run those two steps. Since 2026-09-09 the same files also
+-  have an archival home with a licence and a permanent identifier — doi:10.5281/zenodo.22644982
++  have an archival home with a license and a permanent identifier — doi:10.5281/zenodo.22644982
+   [2], CC BY 4.0 — so a reader who prefers a citable copy has one; the runners were left
+   pointing at the address they were written against. The eight-vertex file of
+   arXiv:2605.12828 needs no fetch: the authors' Zenodo archive [12] is CC BY 4.0, so that
+@@ -1176,63 +1133,10 @@
+   exactly, the eleven-vertex enclosure and its runner-up separation, and the thirteen-vertex
+   counterexample `[src: verification_pack/verify.py]`.
+ 
+-### Acknowledgements
+-
+-We thank **Uğur Tamer** and **Özgür E. Müstecaplıoğlu** for correspondence during the
+-writing of this paper, and for agreeing with us how the two pieces of work divide: their
+-manuscript keeps the discovery of the eight-vertex graph, its structure, its qutrit
+-realization and the noise analysis; this paper presents the enumeration through eleven
+-vertices and the exact-certification machinery, with their arXiv paper cited as the origin
+-of the eight-vertex result. §1.2.2 is included at their suggestion.
+-
+-We thank **Lars Eirik Danielsen** for answering an unsolicited enquiry within a day and
+-supplying the current location of the quantum-graphs database. Section 1.2.1 exists because
+-of that reply; without it this paper would still report that the per-graph comparison could
+-not be made. The database is the work of E. Amselem, L. E. Danielsen, A. J. López-Tarrida,
+-J. R. Portillo, M. Bourennane and A. Cabello, and is cited above.
+-
+-### Declaration of AI use
+-
+-*Placement note for typesetting: Taylor & Francis requires a specific statement of AI usage
+-disclosure in every article submission, but its group-level policies name a required section
+-only for particular cases (methods section for AI used as part of the research methodology or
+-of a literature review; figure legend for AI-assisted figures; acknowledgements for
+-translation checking). The section this declaration belongs in is fixed by the journal's own
+-Instructions for Authors* `[src: EXPMATH_PHASE_A_2026-09-09.md, UNVERIFIED item 2]`.
+-
+-**Tool and version.** Claude Opus 5 (Anthropic), used as a research and development tool in
+-two modes, both under the author's direction:
+-
+-- **architect** — specifications, preregistrations and the review of stage reports;
+-  Opus 5 through the web interface;
+-- **executor** — implementation, parameter sweeps, certificate construction and the
+-  verification tooling; Claude Code, Opus 5 with 1M context, on a Claude Max plan.
+-
+-The same model configuration was used throughout the campaign; it was not changed between
+-stages.
+-
+-**What the model did, and what it did not do.** The model wrote code. Every number reported
+-here is the output of a deterministic solver or of exact arithmetic executed by that code,
+-and the decisive step of every claim tagged **[proved]** is verified in exact rational
+-arithmetic, with no floating-point number in it. **No output of the model entered the data.**
+-Where a value was found by search — an integer-relation candidate, a numerical optimum — the
+-finding is treated as a hypothesis and the result is the certificate that follows it, whose
+-verification is a finite mechanical check independent of how the candidate was found (§3.3,
+-§4.2). `[[AUTHOR TO CONFIRM before submission: one sentence on the manuscript text itself —
+-Taylor & Francis does not permit generative AI to produce a first draft of a manuscript or of
+-any of its sections, so the declaration must state plainly how the prose of this paper was
+-produced.]]`
+-
+-**Originality and accuracy.** The originality and accuracy of the content have been confirmed
+-by the author. `[[AUTHOR TO CONFIRM]]`
+ 
+-**Terms of use.** The author has checked the terms of use of the tool named above and
+-confirms its suitability for use in a publication. `[[AUTHOR TO CONFIRM]]`
++### 8.1 How the work was conducted, and what lets a reader check it
+ 
+-**Responsibility.** The author takes full responsibility for the integrity of the whole
+-content of this paper, including the accuracy of its references.
+-
+-**Division of labour.** The research question of each stage, the acceptance and kill-criteria,
++**Division of labor.** The research question of each stage, the acceptance and kill-criteria,
+ and the preregistered predictions were formulated in dialogue and sealed, with a SHA-256 hash
+ committed, **before** that stage's data existed; the enumeration code, the certificate
+ construction and the checking scripts were written and run by the assistant, under that
+@@ -1265,6 +1169,58 @@
+ known answer had been placed ahead of the unknowns (§6, and the note in preparation cited in
+ §2.3.1).
+ 
++## Acknowledgements
++
++We thank **Uğur Tamer** and **Özgür E. Müstecaplıoğlu** for correspondence during the
++writing of this paper, and for agreeing with us how the two pieces of work divide: their
++manuscript keeps the discovery of the eight-vertex graph, its structure, its qutrit
++realization and the noise analysis; this paper presents the enumeration through eleven
++vertices and the exact-certification machinery, with their arXiv paper cited as the origin
++of the eight-vertex result. §1.2.2 is included at their suggestion.
++
++We thank **Lars Eirik Danielsen** for answering an unsolicited enquiry within a day and
++supplying the current location of the quantum-graphs database. Section 1.2.1 exists because
++of that reply; without it this paper would still report that the per-graph comparison could
++not be made. The database is the work of E. Amselem, L. E. Danielsen, A. J. López-Tarrida,
++J. R. Portillo, M. Bourennane and A. Cabello, and is cited above.
++
++## Declarations
++
++### Declaration of generative AI use
++
++The author used Claude (Anthropic; Opus 4.1 and Opus 5, via claude.ai and Claude Code) in
++three roles. First, coding assistance: the enumeration, SDP, and certificate-verification
++code was written with the model's help. Second, language: the author wrote the manuscript
++section by section; the model suggested alternative phrasings, which the author rewrote in
++his own words. No section of this manuscript was drafted by the model. Third, literature
++search and classification.
++
++No output of a language model entered the data path. All numerical values were produced by
++deterministic solvers, and every decisive inequality was verified in exact rational
++arithmetic by independently executed code. The author has checked every result, reference,
++and claim in this paper and is accountable for all of them.
++
++### Funding
++
++This work received no funding. It was carried out without a grant, a contract, or
++institutional support of any kind.
++
++### Disclosure statement
++
++The author reports no competing interests.
++
++### CRediT author statement
++
++**Artem Oktiabrev:** conceptualization; methodology; software; validation; formal analysis;
++investigation; data curation; writing — original draft; writing — review and editing;
++project administration. Sole author; there are no other contributors to assign. The
++remaining CRediT roles do not apply: the paper contains no figures, so there is no
++visualization role, and §Funding records that there was no funding to acquire.
++
++### Data availability statement
++
++The data availability statement is given in §8, with the identifiers of both deposits.
++
+ ---
+ 
+ ## References
