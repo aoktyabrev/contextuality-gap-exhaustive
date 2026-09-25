@@ -96,3 +96,12 @@ sources/tandf_2026-09-09/
 papers/submission_package/
 papers/*.zip
 papers/abstract_selfcontained.html
+
+# AMS pages and documents read while preparing the Mathematics of Computation edition:
+# the Author Handbook for Journals, the Author Resource Center pages, the About page and
+# MSC2020.  Same rule as the two blocks above -- we may READ them, not redistribute them,
+# and this repository is archived permanently on Zenodo.  SOURCES.md S22 carries every
+# address, access date, SHA-256 and quoted line number, which is what Rule 0 needs; the
+# quotes there are checked verbatim against these dumps, so the dumps stay reproducible
+# by re-download rather than by being committed.
+sources/ams_2026-09-25/

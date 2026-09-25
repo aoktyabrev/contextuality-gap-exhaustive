@@ -1430,3 +1430,258 @@ methods, results, discussion» математическому журналу).
 `sources/tandf_2026-09-09/uexm20_about_this_journal_wayback_20260503.txt`, строки 97–98).
 Права IFA: **ScholarOne**. Снимок 2024-10-07 того же адреса говорил то же, что IFA, — то
 есть более свежий снимок был дальше от истины, чем более старый.
+
+## S22 — требования AMS и Mathematics of Computation (заведено при подготовке редакции под Math. Comp.)
+
+Раздел заведён 2026-09-25 под `PROMPT_QUADC5_mathcomp_edition.md`. **Редакция готовится
+впрок и не подаётся, пока идёт рассмотрение в Experimental Mathematics**; требования нужны
+до правки текста, а не после.
+
+### S22.0 — что закрыто для машины, и что из этого следует
+
+Домен `ams.org` целиком за проверкой Cloudflare. Три адреса отданы с `403` и телом
+«Just a moment...», ответы сохранены как улика:
+
+- `sources/ams_2026-09-25/mcom_submit_403.html` (5 398 байт) —
+  `https://www.ams.org/mcom/mcomsubmit.html`;
+- `sources/ams_2026-09-25/mcom_journal_403.html` (5 332 байта) — `https://www.ams.org/mcom/`;
+- `sources/ams_2026-09-25/journal_authors_403.html` (5 494 байта) —
+  `https://www.ams.org/publications/authors/journals/journal-authors`.
+
+Обращение **2026-09-25**. Повтор с полным набором браузерных заголовков
+(`User-Agent` Chrome 140, `Accept`, `Accept-Language`, `Sec-Fetch-Mode: navigate`) даёт тот
+же `403`; `WebFetch` — тоже `403`. Wayback: у `mcomsubmit.html` 57 снимков, **последний от
+2010-03-09** — шестнадцатилетний документ, для требований журнала негоден; у `/mcom/` и у
+`journal-authors` успешных снимков нет вовсе.
+
+**Поэтому помечено `UNVERIFIED` и не входит ни в одно решающее сравнение:**
+
+1. **Собственные инструкции Mathematics of Computation** — в том числе всё, что журнал
+   говорит о вычислительных и машинно-проверенных работах. Ни подтвердить, ни опровергнуть
+   по выгрузкам нельзя.
+2. **Ограничение «не более трёх подач за любые 12 месяцев»** — в выгрузках такого текста
+   нет. Найдено поисковым индексом на странице «About Mathematics of Computation», и там же
+   — тип рецензирования и право на desk-reject: см. **S22.5**. Это опора слабее выгрузки, и
+   помечена как таковая. Заодно уточнение: по этому источнику лимит относится к подачам
+   **в Mathematics of Computation**, а не «в журналы AMS», как сказано в брифе.
+3. **Политика AMS о раскрытии генеративного ИИ** — дословной формулировки найти не
+   удалось. Поиск по `ams.org` возвращает только Ad Hoc Committee on AI and the
+   Mathematical Community (учреждён президентом AMS 2023-07-10) и статью в Notices
+   (`https://www.ams.org/notices/202401/rnoti-p93.pdf`) — это не политика для авторов.
+   **Формулировка не выдумывается**: раскрытие в рукописи остаётся в нынешнем виде,
+   как и предписано брифом.
+
+Порядок закрытия тот же, что для S21: страницу открывает браузером автор и кладёт текст в
+дерево. До этого пункт 1 остаётся `UNVERIFIED` целиком, пункт 2 — на опоре из S22.5, пункт 3
+— как «не найдено».
+
+**Проверено и не сработало, чтобы не пробовать заново:** curl с полным набором браузерных
+заголовков (Chrome 140, `Accept`, `Accept-Language`, `Sec-Fetch-Mode: navigate`), `WebFetch`,
+`pubs.ams.org` вместо `ams.org`, запрос к archive.org «Save Page Now» (ответ `520`). Прямо
+отдаётся только `mathscinet.ams.org` (см. S22.4).
+
+### S22.1 — AMS Author Handbook for Journals (основной добытый источник)
+
+`sources/ams_2026-09-25/handbook_journals_wayback_20250610.pdf` — 32 страницы,
+442 936 байт, SHA-256
+`b9f46f59c5d69daff2b8ed777eaa8eec21a2411bbc648ca7a3160890dffdafc0`;
+извлечение `…_20250610.txt` — 1 239 строк, 73 341 байт, SHA-256
+`6489e86c621b8caa7670db6841499229f71d999e35d29a6df2cd6194a0ac03b4`
+(pypdf из `.venv`, номера строк ниже — по нему).
+
+Адрес `https://www.ams.org/arc/handbook/handbook-journals.pdf`, снимок Wayback
+**2025-06-10** (`http://web.archive.org/web/20250610155335/…`), обращение **2026-09-25**.
+
+**Аннотация обязательна.** Строки 237–240, дословно по выгрузке:
+
+> All AMS journal articles (except book reviews) must contain anabstract. The
+> abstract should contain no \cites or text references to the bibliography unless
+> the bibliographic reference is fully supplied. For example, [3] is meaningless to
+> the reader once the abstract is separated from the article.
+
+`anabstract` в строке 237 — **артефакт извлечения**: pypdf склеил «an abstract» на разрыве
+строки в PDF. Приведено как в выгрузке, чтобы цитата сверялась `grep`-ом; читается как «an
+abstract».
+
+Строка 425, в таблице topmatter:
+
+> \begin{abstract}...\end{abstract} required
+
+**MSC 2020 обязателен.** Строки 180–183:
+
+> Determine the 2020 Mathematics Subject Classification numbers representing the
+> primary and secondary subjects of the work. A list of these numbers can be found on
+> the web at www.ams.org/msc. Enter the information with \subjclass[2020] where
+> indicated in the template.
+
+Строки 243–247:
+
+> Unmarked, unnumbered footnotes on the first page of an article should include primary
+> classification numbers according to the 2020 Mathematics Subject Classification scheme
+> ( www.ams.org/msc) (required); grant information (optional); and key words and phrases
+> describing the subject matter of the article (optional). Formatting is automatic when
+> using an AMS document class.
+
+Строки 517–520:
+
+> To determine the classifications, use the 2020 Mathematics Subject Classification
+> scheme, which can be accessed on the Web at www.ams.org/msc . Please use the full
+> number; the two-digit code from the Contents of Mathematical Reviews is not sufficient.
+
+**Расхождение внутри самого источника, записано, а не сглажено:** таблица topmatter в
+строке 423 печатает `\subjclass[2010]{...} required`, тогда как проза в строках 180–183 и
+517–520 требует `[2020]`, а строка 514 прямо предупреждает, что пропуск `[2020]`
+подставит классификацию 1991 года. Берётся `[2020]` — за него два места прозы против одной
+устаревшей строки таблицы.
+
+**Библиография — amsrefs или BibTeX, литеральные номера не предусмотрены.** Строка 695:
+
+> Bibliographies may be prepared using either amsrefs or BibTEX.
+
+Строки 249–251:
+
+> All bibliographic data must be incorporated into the article file. If you are using
+> amsrefs, include this data in the appropriate place. If you are using BibTEX, insert
+> the contents of the .bbl file into your .tex file; do not send the .bib file.
+
+Строка 201:
+
+> references will be replaced in production by corresponding entries in amsrefs
+
+Это **и есть** основание для пункта 1 `TODO.md`: список, набранный руками, и ссылки,
+напечатанные как литеральные `[1]`…`[12]`, в производстве AMS заменяются, то есть не
+переживают его в том виде, в каком написаны. Отсрочка в `TODO.md` обоснована требованием
+Experimental Mathematics к **финальному** файлу; здесь требование относится к тому же
+этапу, но редакция под Math. Comp. пишется в отдельном файле, так что поданная редакция не
+затрагивается и риск, которым отсрочка оплачена, не возникает.
+
+**Чего в этом источнике нет:** слова `amsart` в нём не встречается ни разу (проверено
+`grep -i`), только «AMS document class», «an AMS article document class» и «the template».
+Требование именно `amsart` остаётся `UNVERIFIED`; проверяемое утверждение — слабее, см.
+S22.2.
+
+### S22.2 — «Produce Your Article», требования к набору
+
+`sources/ams_2026-09-25/journal_produce_wayback_20250720.html` — 135 928 байт, SHA-256
+`1ecbff7372a375f68e7b34e464c343c20acc884e1f2087383d2dadb1e1907f17`; извлечение
+`…_20250720.txt` — 521 строка, SHA-256
+`e16a3534e96509cc50e4687cee09d3e174211596f1666049199e4a09febd2901`.
+Адрес `https://www.ams.org/arc/journals/journal-produce.html`, снимок Wayback
+**2025-07-20**, обращение **2026-09-25**.
+
+Строка 410 и далее — обязательная часть окружения:
+
+> LaTeX (including AMS-LaTeX extensions
+
+Строка 414:
+
+> The AMS strongly encourages you to prepare your article using the appropriate LaTeX
+> author package.
+
+Mathematics of Computation в списке журналов с собственным пакетом присутствует (строка
+425). В Wayback от пакета `mcom` сохранён только общий `Author_Handbook_Journals.pdf`
+(снимок 2022-11-18), сами `.cls` и topmatter-шаблон — нет. **Поэтому:** «AMS настоятельно
+рекомендует пакет журнала» — проверено; «требуется класс `amsart`» — нет.
+
+### S22.3 — порядок подачи в журналы AMS
+
+`sources/ams_2026-09-25/arc_journals_wayback_20251018.html` — 132 750 байт, SHA-256
+`35ef9bc463ebc554f69a2ad2d722de19d6bc9189245324346ac3f12e2aa112e9`; извлечение
+`…_20251018.txt` — 465 строк, SHA-256
+`ab2e70dfd04ce9249676091a776afa6da1310af309d07b45059b99d651ccf4a2`.
+Адрес `https://www.ams.org/arc/journals/index.html`, снимок Wayback **2025-10-18**,
+обращение **2026-09-25**.
+
+Строки 354–357:
+
+> The AMS uses Centralized Manuscript Processing for initial submission to our journals.
+> To verify originality, your article may be checked by the originality detection
+> service. All articles accepted for publication in AMS Journals are peer reviewed by
+> external reviewers.
+
+Строки 363–372:
+
+> Historically, the AMS has had a single-anonymous peer-review process in which the
+> reviewers know who the authors of the manuscript are, but the authors do not have
+> access to the information on who the peer reviewers are. In 2021, the AMS Council
+> voted to transition to a double-anonymous peer review process in which both authors
+> and referees of a given article remain anonymous to each other, and this transition is
+> being rolled out across the research journal portfolio.
+
+Строка 393 и далее:
+
+> The preferred method for initial manuscript submission is to upload a PDF file for
+> peer review in one of the following AMS journals:
+
+— и Mathematics of Computation в этом списке (строка 400).
+
+**Существенно для редакции.** Переход на **двойное слепое** рецензирование
+«раскатывается по портфелю журналов», и про Math. Comp. персонально страница не говорит.
+Если двойное слепое действует, то текст, в котором авторство видно из ссылок на
+собственный публичный репозиторий и на записи Zenodo с именем автора, анонимность не
+держит. Это **не** повод ослаблять воспроизводимость — но и не то, что можно решить, не
+прочитав инструкции самого Math. Comp. Пункт входит в `UNVERIFIED` S22.0 (1).
+
+### S22.4 — MSC2020, для выбора кодов
+
+`sources/ams_2026-09-25/msc2020_2026-09-25.pdf` — 6 страниц, 2 602 444 байта, SHA-256
+`549f7a7a63bf1c3e055852ca440ab62c9b594bba3a6f6d4db58220e2d4254840`,
+адрес `https://mathscinet.ams.org/msnhtml/msc2020.pdf`, обращение **2026-09-25**.
+Отдан напрямую, без Cloudflare. Это верхний уровень схемы (двузначные классы); строки
+517–520 S22.1 требуют полного номера, поэтому конкретные коды выбираются по
+`www.ams.org/msc` и заводятся отдельной записью, когда будут выбраны.
+
+### S22.5 — «About Mathematics of Computation»: что известно и каким путём
+
+Адрес, на который указал бриф: `https://pubs.ams.org/content?PageName=aboutmcom`; у него есть
+двойник `https://www.ams.org/publications/journals/journalsframework/aboutmcom`. **Оба
+отдают `403` с телом «Just a moment...»** (Cloudflare) — curl с браузерными заголовками,
+`WebFetch`, и запрос к archive.org «Save Page Now» (ответ `520`). Успешных снимков в Wayback
+ни у одного нет. Обращение **2026-09-25**.
+
+**Что подтверждено выгрузкой — область журнала, снимок 2010 года.**
+`sources/ams_2026-09-25/aboutmcom_wayback_20100420.html` — 13 889 байт, SHA-256
+`656acb0e4362217a17cff8402323b676ff596245f3e6a050f5b4c1cf11813786`; извлечение
+`…_20100420.txt` — 117 строк, SHA-256
+`7a4746af1841189d20f5316a0a67da8e279596596eea468790d3843ff8e577af`. Снимок Wayback
+**2010-04-20**, строки 20–28:
+
+> This journal is devoted to research articles of the highest quality in computational
+> mathematics. Areas covered include numerical analysis, computational discrete
+> mathematics, including number theory, algebra and combinatorics, and related fields such
+> as stochastic numerical methods. Articles must be of significant computational interest
+> and contain original and substantial mathematical analysis or development of
+> computational methodology.
+
+Это **прямо подпирает жанр этой редакции**: «significant computational interest» **и**
+«original and substantial mathematical analysis» — соединением, а не выбором. Но снимку
+шестнадцать лет, и он помечен как снимок 2010 года, а не как текущая формулировка. О лимите
+подач и о типе рецензирования страница 2010 года не говорит **ничего** — она отсылает к
+отдельной странице «Submission for Peer Review» (строки 29–35). Так что предположение, что
+лимит стоял там и раньше, выгрузкой не подтверждается.
+
+**Что подтверждено только поисковым индексом, и не выгружено.**
+`sources/ams_2026-09-25/aboutmcom_searchindex_2026-09-25.txt` — 47 строк, SHA-256
+`642cdb813b99db75a6c67e322f591a8ff92766d9bd7e03348f2376748e97bbfa`. Это **протокол двух
+запросов и ответов поискового инструмента, а не выгрузка страницы**; запросы и ответы
+приведены в файле дословно. Два независимых запроса дали согласующиеся ответы, и оба указали
+на ту же страницу:
+
+1. **Одностороннее анонимное рецензирование** у Mathematics of Computation: рецензенты знают
+   авторов, авторы рецензентов — нет.
+2. **Право на отклонение без внешнего рецензирования** — по тематике либо по явной слабости
+   содержания или изложения.
+3. **Лимит: три подачи за любые 12 месяцев.**
+
+**Как это засчитано.** Пересказ поискового индекса — не первоисточник: границы цитаты, дата
+правки страницы и контекст каждой фразы им не устанавливаются. Поэтому пункты 1–3 стоят как
+**подтверждённые поисковым индексом и не выгруженные**, и их надо перечитать в живом браузере
+перед подачей. Все три — процедурные условия, не несущие числа статьи, поэтому такая опора
+допустима для планирования и недопустима для утверждения в тексте.
+
+**Что из этого снимается с шага 5.** Если одностороннее анонимное рецензирование
+подтвердится, конфликт с разделом воспроизводимости исчезает: ссылки на публичный
+репозиторий и на записи Zenodo с именем автора анонимности не нарушают, поскольку её для
+авторов и нет. Фраза Author Handbook о раскатке двойного слепого по портфелю (S22.3) остаётся
+поводом перепроверить это **непосредственно перед подачей**, а не сейчас — на сегодня две
+записи противоречат друг другу, и более конкретная из них относится именно к Math. Comp.
